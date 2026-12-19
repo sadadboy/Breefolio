@@ -1,21 +1,524 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperBreeze — 개인정보처리방침 / Privacy Policy</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.7; color: #1f2937; }
-    h1 { font-size: 1.6rem; }
-    ul { padding-left: 1.2rem; }
-    a { color: #0b6bcb; }
-  </style>
+  <title>BreezePDF Reader — 약 6MB · 0.1초대 · 광고 없는 Windows PDF 뷰어</title>
+  <meta name="description" content="BreezePDF Reader는 약 6MB, 첫 페이지 0.1초대에 열리는 Windows용 로컬 PDF 뷰어입니다. 광고·로그인·파일 업로드 없이 오프라인으로 동작하며, 무료 포터블과 Microsoft Store에서 받을 수 있습니다." />
+  <meta name="color-scheme" content="light dark" />
+  <meta property="og:title" content="BreezePDF Reader — 약 6MB · 0.1초대 · 광고 없는 Windows PDF 뷰어" />
+  <meta property="og:description" content="약 6MB, 첫 페이지 0.1초대. 광고·로그인·업로드 없는 100% 로컬 Windows PDF 뷰어." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/screenshot-ko.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7c86'/%3E%3Cpath d='M6 12h12a4 4 0 0 1 0 8H8M11 20h11a4 4 0 0 1 0-8h4' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script>
+    /* Apply a saved language before first paint to avoid a flash. */
+    (function () {
+      try {
+        var l = localStorage.getItem("breezepdf-lang");
+        if (l === "en" || l === "ko") { document.documentElement.setAttribute("data-lang", l); document.documentElement.setAttribute("lang", l); }
+        var t = localStorage.getItem("breezepdf-theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <h1>PaperBreeze 문서</h1>
-  <ul>
-    <li><a href="paperbreeze/privacy.html">PaperBreeze 개인정보처리방침 (한국어)</a></li>
-    <li><a href="paperbreeze/privacy.html#english">PaperBreeze Privacy Policy (English)</a></li>
-  </ul>
+  <a class="skip" href="#main"><span class="ko">본문으로 건너뛰기</span><span class="en">Skip to content</span></a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="BreezePDF Reader">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor" opacity=".14"/><path d="M6 12h12a4 4 0 0 1 0 8H8M11 20h11a4 4 0 0 1 0-8h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>BreezePDF Reader</span>
+      </a>
+      <nav class="site-nav" aria-label="Section navigation">
+        <a href="#why"><span class="ko">왜 BreezePDF</span><span class="en">Why</span></a>
+        <a href="#features"><span class="ko">기능</span><span class="en">Features</span></a>
+        <a href="#compare"><span class="ko">비교</span><span class="en">Compare</span></a>
+        <a href="#pro"><span class="ko">무료 vs Pro</span><span class="en">Free vs Pro</span></a>
+        <a href="#screens"><span class="ko">스크린샷</span><span class="en">Screenshots</span></a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-tools">
+        <div class="seg" role="group" aria-label="Language / 언어">
+          <button type="button" id="lang-ko" aria-pressed="true" lang="ko">한국어</button>
+          <button type="button" id="lang-en" aria-pressed="false" lang="en">English</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="다크 모드로 전환 / Switch to dark mode">
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-top">
+          <div class="eyebrow">
+            <span class="ko">Windows 10/11 x64 · 100% 로컬 데스크톱 앱</span>
+            <span class="en">Windows 10/11 x64 · 100% local desktop app</span>
+          </div>
+          <h1>
+            <span class="ko">약 6MB · 0.1초대 ·<br><span class="hl">광고 없는</span> Windows PDF 뷰어</span>
+            <span class="en">~6 MB · 0.1 s ·<br>an <span class="hl">ad-free</span> PDF viewer for Windows</span>
+          </h1>
+          <p class="hero-lead">
+            <span class="ko">BreezePDF Reader는 읽기에만 집중한 Windows용 네이티브 PDF 뷰어입니다. 약 6MB의 작은 크기로 첫 페이지를 0.1초대에 열고, 계정도 광고도 파일 업로드도 없습니다.</span>
+            <span class="en">BreezePDF Reader is a native Windows PDF viewer built for one thing: reading. At about 6 MB it opens the first page in around 0.1 seconds — with no account, no ads, and no file uploads.</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P5SMP3GXJ5D" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span class="ko">Microsoft Store에서 무료 설치</span><span class="en">Install free from Microsoft Store</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/sadadboy/BreezePDF-Reader/releases/tag/v1.3.0" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              <span class="ko">GitHub 무료 포터블 다운로드</span><span class="en">Free portable download from GitHub</span>
+            </a>
+          </div>
+          <p class="hero-note">
+            <span class="ko">읽기 기능은 모두 무료 · Pro는 선택(일회성 구매, 구독 아님) · v1.3.0</span>
+            <span class="en">All reading features free · Pro packs optional (one-time purchase, no subscription) · v1.3.0</span>
+          </p>
+        </div>
+
+        <figure class="hero-shot">
+          <img class="ko" src="assets/screenshot-ko.png" width="1378" height="898" alt="BreezePDF Reader 실제 실행 화면 — 한국어 UI로 PDF 문서를 열어 둔 모습" />
+          <img class="en" src="assets/screenshot-en.png" width="1378" height="898" alt="BreezePDF Reader actual app window — a PDF open in the English UI" />
+          <figcaption>
+            <span class="ko">실제 실행 화면 · 한국어 UI</span><span class="en">Actual app window · English UI</span>
+          </figcaption>
+        </figure>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value"><span class="ko">약 6MB</span><span class="en">~6 MB</span></div>
+            <div class="stat-label"><span class="ko">6,150,656바이트 · C++ 네이티브</span><span class="en">6,150,656 bytes · native C++</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span class="ko">0.1초대</span><span class="en">~0.1 s</span></div>
+            <div class="stat-label"><span class="ko">개발자 PC에서 첫 페이지 표시</span><span class="en">First page on the developer's PC</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span class="ko">100% 로컬·오프라인</span><span class="en">100% local &amp; offline</span></div>
+            <div class="stat-label"><span class="ko">업로드 없음 · 텔레메트리 없음</span><span class="en">No uploads · no telemetry</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section id="why" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker"><span class="ko">WHY BREEZEPDF</span><span class="en">WHY BREEZEPDF</span></div>
+          <h2><span class="ko">왜 BreezePDF인가</span><span class="en">Why BreezePDF</span></h2>
+          <p>
+            <span class="ko">무겁고 광고 많은 PDF 프로그램 대신, 가볍고 조용하게 문서를 읽기 위해 만들었습니다.</span>
+            <span class="en">Built to read documents lightly and quietly — instead of heavy PDF software that watches you.</span>
+          </p>
+        </div>
+        <div class="cards cols-4">
+          <article class="card">
+            <span class="ico" aria-hidden="true">⚡</span>
+            <h3><span class="ko">빠르고 가벼움</span><span class="en">Fast and light</span></h3>
+            <p>
+              <span class="ko">약 6MB 네이티브 앱(C++20·Win32·Direct2D·DirectWrite·PDFium). 개발자 PC에서 첫 페이지가 0.1초대에 열립니다. 100쪽 문서 메모리 91~92MB(CI 실측), 1만 쪽 문서도 146MB 내외로 측정됐습니다.</span>
+              <span class="en">A ~6 MB native app (C++20, Win32, Direct2D, DirectWrite, PDFium). The first page opens in around 0.1 s on the developer's PC. Memory measured in CI: 91–92 MB for a 100-page document, and around 146 MB even for 10,000 pages.</span>
+            </p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🔒</span>
+            <h3><span class="ko">광고·로그인·업로드 없음</span><span class="en">No ads, login or uploads</span></h3>
+            <p>
+              <span class="ko">광고, 로그인, 계정, 텔레메트리, 파일 업로드, 자동 업데이트 서버가 모두 없습니다. 문서는 PC 안에서만 열립니다. 통신은 Store 라이선스 확인과, 사용자가 직접 고른 글을 웹 번역으로 열 때뿐입니다.</span>
+              <span class="en">No ads, login, accounts, telemetry, file uploads or update server. Documents stay on your PC. The only connection is the Microsoft Store license check and opening text you choose in web translation.</span>
+            </p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">✨</span>
+            <h3><span class="ko">읽기 그 이상</span><span class="en">More than reading</span></h3>
+            <p>
+              <span class="ko">PDF를 마크다운으로 저장하고, AI에 붙여넣기 좋은 스마트 복사(Ctrl+Shift+C)와 영역 복사를 무료로 씁니다. 주석·편집과 오프라인 OCR·가리기는 필요할 때만 Pro 팩으로 추가합니다.</span>
+              <span class="en">Save PDFs as Markdown, and use AI-friendly Smart Copy (Ctrl+Shift+C) and area copy for free. Add annotation, page editing, offline OCR and redaction only when you need them, with Pro packs.</span>
+            </p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🧾</span>
+            <h3><span class="ko">한 번 사면 구독 없음</span><span class="en">Buy once, no subscription</span></h3>
+            <p>
+              <span class="ko">읽기 기능은 무료로 제한 없이 씁니다. Pro는 Microsoft Store 일회성 구매(구독 아님)이며, 먼저 체험해 보고 저장할 때 구매합니다.</span>
+              <span class="en">Every reading feature is free without limits. Pro packs are one-time purchases in the Microsoft Store (not a subscription) — try them first and buy when you save.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">FEATURES</div>
+          <h2><span class="ko">무료 기능</span><span class="en">Free features</span></h2>
+          <p>
+            <span class="ko">v1.3.0 기준. 읽기에 필요한 기능은 모두 무료이며, 계정도 로그인도 필요 없습니다.</span>
+            <span class="en">As of v1.3.0. Everything you need for reading is free — no account or login required.</span>
+          </p>
+        </div>
+        <div class="feat-groups">
+          <div class="feat-group">
+            <h3><span class="dot" aria-hidden="true">📖</span><span class="ko">읽기</span><span class="en">Reading</span></h3>
+            <ul class="check-list">
+              <li><span class="ko">탭 최대 16개 · 세션 복원 · 최근 문서와 핀</span><span class="en">Up to 16 tabs · session restore · recent documents and pins</span></li>
+              <li><span class="ko">목차·썸네일·검색 결과 사이드바 · 검색(Ctrl+F)</span><span class="en">Outline, thumbnail and search-result sidebar · search (Ctrl+F)</span></li>
+              <li><span class="ko">한쪽 / 두쪽 / 책 보기 · 프레젠테이션(F5) · 전체 화면</span><span class="en">Single / two-page / book view · presentation (F5) · full screen</span></li>
+              <li><span class="ko">인쇄 · 암호 PDF 열기 · 링크 안전 열기</span><span class="en">Print · open password-protected PDFs · safe link opening</span></li>
+            </ul>
+          </div>
+          <div class="feat-group">
+            <h3><span class="dot" aria-hidden="true">🌙</span><span class="ko">눈이 편한 읽기</span><span class="en">Comfortable reading</span></h3>
+            <ul class="check-list">
+              <li><span class="ko">야간 읽기 · 다크 모드 · 페이지 색 반전</span><span class="en">Night reading · dark mode · page color invert</span></li>
+              <li><span class="ko">테마 4종 중 모던 라이트 무료 <span class="sub">(나머지 3종 테마는 Pro)</span></span><span class="en">Modern Light free among 4 themes <span class="sub">(the other 3 themes are Pro)</span></span></li>
+            </ul>
+          </div>
+          <div class="feat-group">
+            <h3><span class="dot" aria-hidden="true">📋</span><span class="ko">복사·변환</span><span class="en">Copy &amp; convert</span></h3>
+            <ul class="check-list">
+              <li><span class="ko">PDF → 마크다운(.md) 저장</span><span class="en">Save PDF as Markdown (.md)</span></li>
+              <li><span class="ko">AI용 스마트 복사(Ctrl+Shift+C) · 영역 복사</span><span class="en">Smart Copy for AI (Ctrl+Shift+C) · area copy</span></li>
+              <li><span class="ko">선택한 글을 기본 브라우저의 웹 번역으로 열기</span><span class="en">Open selected text in web translation in your default browser</span></li>
+            </ul>
+          </div>
+          <div class="feat-group">
+            <h3><span class="dot" aria-hidden="true">🌐</span><span class="ko">언어와 설치</span><span class="en">Languages &amp; install</span></h3>
+            <ul class="check-list">
+              <li><span class="ko">UI 언어 4개 — 한국어 · 영어 · 일본어 · 중국어 간체</span><span class="en">4 UI languages — Korean, English, Japanese, Simplified Chinese</span></li>
+              <li><span class="ko">무료 포터블 zip — 설치 불필요, VC++ 재배포 불필요</span><span class="en">Free portable zip — no installation, no VC++ redistributable</span></li>
+              <li><span class="ko">Windows 10(1809 이상) · Windows 11, x64</span><span class="en">Windows 10 (1809+) · Windows 11, x64</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section id="compare" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">COMPARE</div>
+          <h2><span class="ko">다른 PDF 뷰어와 비교</span><span class="en">How it compares</span></h2>
+          <p>
+            <span class="ko">각 앱의 일반적인 특징을 사실만으로 정리했습니다. 어느 쪽이든 용도에 맞게 고르시면 됩니다.</span>
+            <span class="en">A plain summary of each app's general characteristics. Pick whichever fits your use.</span>
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="ko">기준</span><span class="en">Aspect</span></th>
+                <th scope="col">SumatraPDF</th>
+                <th scope="col">Microsoft Edge · Chrome</th>
+                <th scope="col" class="col-us">BreezePDF Reader</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="ko">주 용도</span><span class="en">Main role</span></th>
+                <td><span class="ko">PDF 중심의 다포맷 뷰어</span><span class="en">Multi-format viewer centered on PDF</span></td>
+                <td><span class="ko">웹 브라우저에 내장된 PDF 뷰어</span><span class="en">PDF viewer built into a web browser</span></td>
+                <td class="col-us"><span class="ko">PDF 전용 데스크톱 뷰어</span><span class="en">PDF-only desktop viewer</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">주석·편집</span><span class="en">Annotate &amp; edit</span></th>
+                <td><span class="ko">없음(읽기 중심)</span><span class="en">None (reading only)</span></td>
+                <td><span class="ko">브라우저 기본 주석 도구 있음</span><span class="en">Basic browser annotation tools</span></td>
+                <td class="col-us"><span class="ko">Pro 팩 — 형광펜·메모·잉크·서명, 쪽 편집</span><span class="en">Pro pack — highlight, notes, ink, signature, page editing</span></td>
+              </tr>
+              <tr>
+                <th scope="row">OCR</th>
+                <td><span class="ko">없음</span><span class="en">None</span></td>
+                <td><span class="ko">없음</span><span class="en">None</span></td>
+                <td class="col-us"><span class="ko">Pro 팩 — 오프라인 OCR(Windows 내장 OCR)</span><span class="en">Pro pack — offline OCR (Windows built-in OCR)</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">PDF → 마크다운</span><span class="en">PDF → Markdown</span></th>
+                <td><span class="ko">없음</span><span class="en">None</span></td>
+                <td><span class="ko">없음</span><span class="en">None</span></td>
+                <td class="col-us"><span class="ko">무료 — .md로 저장</span><span class="en">Free — save as .md</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">광고·로그인</span><span class="en">Ads &amp; login</span></th>
+                <td><span class="ko">광고 없음 · 로그인 없음</span><span class="en">No ads · no login</span></td>
+                <td><span class="ko">브라우저 계정·동기화 기능과 함께 제공, 온라인 기능 있음</span><span class="en">Part of a browser with accounts, sync and online features</span></td>
+                <td class="col-us"><span class="ko">광고 없음 · 로그인 없음 · 계정 없음</span><span class="en">No ads · no login · no account</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">가벼움</span><span class="en">Lightweight</span></th>
+                <td><span class="ko">매우 가벼움</span><span class="en">Very light</span></td>
+                <td><span class="ko">브라우저 전체가 함께 실행됨</span><span class="en">Runs the whole browser</span></td>
+                <td class="col-us"><span class="ko">약 6MB 네이티브 앱</span><span class="en">~6 MB native app</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          <span class="ko">※ 각 프로그램의 버전에 따라 기능이 다를 수 있습니다. SumatraPDF와 Edge·Chrome은 각각의 라이선스를 따르며, BreezePDF Reader와는 무관합니다.</span>
+          <span class="en">※ Features may vary by version. SumatraPDF, Edge and Chrome follow their own licenses and are unrelated to BreezePDF Reader.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FREE vs PRO ============ -->
+    <section id="pro">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">PRICING</div>
+          <h2><span class="ko">무료 vs Pro</span><span class="en">Free vs Pro</span></h2>
+          <p>
+            <span class="ko">무료 버전만으로 PDF 읽기에 필요한 기능은 모두 쓸 수 있습니다. Pro 팩은 Microsoft Store에서 필요한 것만 1회 구매(구독 아님)합니다.</span>
+            <span class="en">The free version covers everything you need to read PDFs. Pro packs are one-time purchases in the Microsoft Store — buy only what you need, never a subscription.</span>
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="ko">기능</span><span class="en">Feature</span></th>
+                <th scope="col"><span class="ko">무료</span><span class="en">Free</span></th>
+                <th scope="col" class="col-us">Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="ko">읽기 기능 전체 — 탭 16개, 세션 복원, 최근 문서·핀, 검색, 인쇄, 보기 모드, 프레젠테이션, 전체 화면, 암호 PDF, 링크 안전 열기</span><span class="en">All reading features — 16 tabs, session restore, recent documents and pins, search, print, view modes, presentation, full screen, password PDFs, safe links</span></th>
+                <td class="yes">✓</td>
+                <td class="yes col-us">✓</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">사이드바(목차·썸네일·검색 결과), 야간 읽기, 다크 모드, 페이지 색 반전</span><span class="en">Sidebar (outline, thumbnails, search results), night reading, dark mode, page color invert</span></th>
+                <td class="yes">✓</td>
+                <td class="yes col-us">✓</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">PDF → 마크다운 저장, AI용 스마트 복사(Ctrl+Shift+C), 영역 복사, 웹 번역으로 열기</span><span class="en">Save PDF as Markdown, Smart Copy for AI (Ctrl+Shift+C), area copy, open in web translation</span></th>
+                <td class="yes">✓</td>
+                <td class="yes col-us">✓</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">UI 언어 4개(한국어·영어·일본어·중국어 간체)</span><span class="en">4 UI languages (Korean, English, Japanese, Simplified Chinese)</span></th>
+                <td class="yes">✓</td>
+                <td class="yes col-us">✓</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">테마 — 모던 라이트 무료, 추가 테마 3종</span><span class="en">Themes — Modern Light free, 3 extra themes</span></th>
+                <td><span class="tag"><span class="ko">모던 라이트</span><span class="en">Modern Light</span></span></td>
+                <td class="col-us"><span class="tag pro"><span class="ko">테마 3종</span><span class="en">3 themes</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">주석·편집 — 형광펜·밑줄·취소선·메모·잉크·서명, 쪽 회전·삭제·순서·삽입·추출·분할·병합, 페이지를 이미지로 저장</span><span class="en">Annotate &amp; edit — highlight, underline, strikethrough, notes, ink, signature; rotate, delete, reorder, insert, extract, split, merge pages; save pages as images</span></th>
+                <td class="no">—</td>
+                <td class="col-us"><span class="tag pro"><span class="ko">주석·편집 팩 $4.99</span><span class="en">Annotate &amp; Edit Pack $4.99</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">오프라인 OCR(Windows 내장 OCR), 이미지 OCR</span><span class="en">Offline OCR (Windows built-in OCR), image OCR</span></th>
+                <td class="no">—</td>
+                <td class="col-us"><span class="tag pro"><span class="ko">OCR·보안 팩 $6.99</span><span class="en">OCR &amp; Security Pack $6.99</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">영구 가리기, 워터마크, 암호·권한</span><span class="en">Permanent redaction, watermark, password &amp; permissions</span></th>
+                <td class="no">—</td>
+                <td class="col-us"><span class="tag pro"><span class="ko">OCR·보안 팩 $6.99</span><span class="en">OCR &amp; Security Pack $6.99</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="ko">모든 Pro 기능 + 추가 테마 3종</span><span class="en">Every Pro feature + 3 extra themes</span></th>
+                <td class="no">—</td>
+                <td class="col-us"><span class="tag pro"><span class="ko">통합 팩 $9.99</span><span class="en">Total Pack $9.99</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="packs">
+          <article class="pack">
+            <div class="pack-top">
+              <h3><span class="ko">주석·편집 팩</span><span class="en">Annotate &amp; Edit Pack</span></h3>
+              <div class="price">$4.99<small><span class="ko">1회 구매</span><span class="en">one-time</span></small></div>
+            </div>
+            <p class="pack-sub"><span class="ko">읽던 문서에 바로 표시하고 정리하기</span><span class="en">Mark up and organize the document you are reading</span></p>
+            <ul class="check-list">
+              <li><span class="ko">형광펜 · 밑줄 · 취소선 · 메모 · 잉크 · 서명</span><span class="en">Highlighter · underline · strikethrough · notes · ink · signature</span></li>
+              <li><span class="ko">쪽 회전 · 삭제 · 순서 변경 · 삽입 · 추출 · 분할 · 병합</span><span class="en">Rotate · delete · reorder · insert · extract · split · merge pages</span></li>
+              <li><span class="ko">페이지를 이미지로 저장</span><span class="en">Save pages as images</span></li>
+            </ul>
+          </article>
+          <article class="pack">
+            <div class="pack-top">
+              <h3><span class="ko">OCR·보안 팩</span><span class="en">OCR &amp; Security Pack</span></h3>
+              <div class="price">$6.99<small><span class="ko">1회 구매</span><span class="en">one-time</span></small></div>
+            </div>
+            <p class="pack-sub"><span class="ko">스캔 문서를 읽고, 민감한 부분을 지우기</span><span class="en">Read scanned documents and remove sensitive parts</span></p>
+            <ul class="check-list">
+              <li><span class="ko">오프라인 OCR(Windows 내장 OCR)</span><span class="en">Offline OCR (Windows built-in OCR)</span></li>
+              <li><span class="ko">이미지 OCR</span><span class="en">Image OCR</span></li>
+              <li><span class="ko">영구 가리기 · 워터마크 · 암호·권한</span><span class="en">Permanent redaction · watermark · password &amp; permissions</span></li>
+            </ul>
+          </article>
+          <article class="pack featured">
+            <div class="pack-top">
+              <h3><span class="ko">통합 팩</span><span class="en">Total Pack</span></h3>
+              <div class="price">$9.99<small><span class="ko">1회 구매</span><span class="en">one-time</span></small></div>
+            </div>
+            <p class="pack-sub"><span class="ko">모든 Pro 기능을 한 번에</span><span class="en">Every Pro feature in one purchase</span></p>
+            <ul class="check-list">
+              <li><span class="ko">주석·편집 팩의 모든 기능</span><span class="en">Everything in the Annotate &amp; Edit Pack</span></li>
+              <li><span class="ko">OCR·보안 팩의 모든 기능</span><span class="en">Everything in the OCR &amp; Security Pack</span></li>
+              <li><span class="ko">추가 테마 3종</span><span class="en">3 extra themes</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="table-note">
+          <span class="ko">Microsoft Store 일회성 구매 · 구독 아님 · 먼저 체험해 보고 저장할 때 구매 · 가격은 달러(USD) 기준입니다.</span>
+          <span class="en">One-time purchase in the Microsoft Store · no subscription · try first, buy when you save · prices in USD.</span>
+        </p>
+        <p style="margin-top:18px">
+          <a class="btn btn-primary btn-small" href="https://apps.microsoft.com/detail/9P5SMP3GXJ5D" target="_blank" rel="noopener"><span class="ko">Microsoft Store에서 보기</span><span class="en">View in Microsoft Store</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ SCREENSHOTS ============ -->
+    <section id="screens" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">SCREENSHOTS</div>
+          <h2><span class="ko">실제 실행 화면</span><span class="en">Real screenshots</span></h2>
+          <p>
+            <span class="ko">UI 언어 4개(한국어·영어·일본어·중국어 간체)의 실제 실행 화면입니다. 이미지를 누르면 원본 크기로 열립니다.</span>
+            <span class="en">Actual app windows in all four UI languages (Korean, English, Japanese, Simplified Chinese). Click an image to open it full size.</span>
+          </p>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <a href="assets/screenshot-ko.png" target="_blank" rel="noopener"><img src="assets/screenshot-ko.png" width="1378" height="898" loading="lazy" alt="한국어 UI 실행 화면" /></a>
+            <figcaption><strong><span class="ko">한국어 UI</span><span class="en">Korean UI</span></strong><span>1378×898</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/screenshot-en.png" target="_blank" rel="noopener"><img src="assets/screenshot-en.png" width="1378" height="898" loading="lazy" alt="English UI 실행 화면" /></a>
+            <figcaption><strong><span class="ko">영어 UI</span><span class="en">English UI</span></strong><span>1378×898</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/screenshot-ja.png" target="_blank" rel="noopener"><img src="assets/screenshot-ja.png" width="1378" height="898" loading="lazy" alt="日本語 UI 실행 화면" /></a>
+            <figcaption><strong><span class="ko">일본어 UI</span><span class="en">Japanese UI</span></strong><span>1378×898</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/screenshot-zh-CN.png" target="_blank" rel="noopener"><img src="assets/screenshot-zh-CN.png" width="1378" height="898" loading="lazy" alt="简体中文 UI 실행 화면" /></a>
+            <figcaption><strong><span class="ko">중국어 간체 UI</span><span class="en">Simplified Chinese UI</span></strong><span>1378×898</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head center">
+          <div class="section-kicker">FAQ</div>
+          <h2><span class="ko">자주 묻는 질문</span><span class="en">Frequently asked questions</span></h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary><span class="ko">breezepdf.com이나 Google Play의 ‘BreezePDF’ 앱과 같은 제품인가요?</span><span class="en">Is this the same as breezepdf.com or the “BreezePDF” app on Google Play?</span></summary>
+            <div class="answer">
+              <p><span class="ko">아니요. breezepdf.com이라는 무관한 해외 웹사이트와 Google Play의 동명 BreezePDF 앱은 이 제품과 전혀 무관합니다. BreezePDF Reader는 이 GitHub 저장소와 Microsoft Store에서만 배포합니다.</span><span class="en">No. The unrelated overseas website breezepdf.com and the same-named BreezePDF app on Google Play have nothing to do with this product. BreezePDF Reader is distributed only through this GitHub repository and the Microsoft Store.</span></p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="ko">정말 무료인가요? Pro는 무엇인가요?</span><span class="en">Is it really free? What is Pro?</span></summary>
+            <div class="answer">
+              <p><span class="ko">네. 읽기에 필요한 기능은 무료로 제한 없이 쓸 수 있습니다. Pro는 필요할 때만 추가하는 선택형 팩(주석·편집 $4.99, OCR·보안 $6.99, 통합 $9.99)으로, Microsoft Store에서 일회성 구매(구독 아님)합니다. 먼저 체험해 보고 저장할 때 구매하면 됩니다.</span><span class="en">Yes. Every reading feature is free with no limits. Pro packs are optional add-ons (Annotate &amp; Edit $4.99, OCR &amp; Security $6.99, Total $9.99) bought once in the Microsoft Store — not a subscription. Try them first and buy when you save.</span></p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="ko">인터넷 없이 정말 동작하나요?</span><span class="en">Does it really work offline?</span></summary>
+            <div class="answer">
+              <p><span class="ko">네. 문서 열기·검색·인쇄·주석·편집·OCR까지 필요한 처리를 모두 PC 안에서 합니다. 앱이 통신하는 경우는 Microsoft Store 설치본의 라이선스 확인과, 사용자가 선택한 글의 웹 번역을 열 때뿐입니다. 파일 업로드·텔레메트리·광고·계정·자동 업데이트 서버는 없습니다.</span><span class="en">Yes. Opening, searching, printing, annotating, editing and OCR all run on your PC. The app communicates only for the Microsoft Store license check and when you open text you selected in web translation. There is no file upload, telemetry, advertising, account or update server.</span></p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="ko">설치 방법은? 처음 실행할 때 경고가 뜨나요?</span><span class="en">How do I install it? Will Windows warn me on first launch?</span></summary>
+            <div class="answer">
+              <p><span class="ko">Microsoft Store에서 설치하거나, GitHub Releases(v1.3.0)에서 <code>BreezePDF-Reader-Free-v1.3.0-win-x64.zip</code>을 내려받아 압축을 풀고 실행하면 됩니다. 설치 과정도, VC++ 재배포 패키지도 필요 없습니다.</span><span class="en">Install it from the Microsoft Store, or download <code>BreezePDF-Reader-Free-v1.3.0-win-x64.zip</code> from GitHub Releases (v1.3.0), unzip it and run the app. No installation and no VC++ redistributable are needed.</span></p>
+              <p><span class="ko">포터블 실행 파일에는 코드 서명이 없어 처음 실행할 때 Windows SmartScreen 경고가 뜰 수 있습니다. 이때 ‘추가 정보’ → ‘실행’을 선택하세요. Microsoft Store 설치본에는 해당하지 않습니다.</span><span class="en">The portable executable is not code-signed, so Windows SmartScreen may warn you on first launch. Choose “More info” → “Run anyway”. This does not apply to the Microsoft Store version.</span></p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="ko">기본 PDF 앱으로 설정할 수 있나요?</span><span class="en">Can I set it as my default PDF app?</span></summary>
+            <div class="answer">
+              <p><span class="ko">네. 프로그램 첫 화면의 ‘기본 PDF 앱으로 설정’ 버튼을 누르면 됩니다.</span><span class="en">Yes. Press the “Set as default PDF app” button on the app's first screen.</span></p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="ko">데이터를 수집하거나 파일을 외부로 보내나요?</span><span class="en">Does it collect data or send my files anywhere?</span></summary>
+            <div class="answer">
+              <p><span class="ko">아니요. 계정·로그인·텔레메트리가 없고, 연 문서와 선택한 글은 PC 밖으로 나가지 않습니다. 마우스 오른쪽 단추의 ‘웹 번역’을 고를 때만 선택한 글이 기본 브라우저의 번역 페이지로 열리며, 이때도 번역 요청은 앱이 아니라 브라우저가 보냅니다.</span><span class="en">No. There are no accounts, logins or telemetry, and documents and selected text never leave your PC. Only when you choose “Web translation” from the right-click menu is the selected text opened in your default browser's translation page — and even then the request is sent by the browser, not the app.</span></p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="ko">요구 사항은 무엇인가요?</span><span class="en">What are the system requirements?</span></summary>
+            <div class="answer">
+              <p><span class="ko">Windows 10(1809 이상) 또는 Windows 11, 64비트(x64)입니다. 실행 파일은 약 6MB(6,150,656바이트)입니다.</span><span class="en">Windows 10 (1809 or later) or Windows 11, 64-bit (x64). The executable is about 6 MB (6,150,656 bytes).</span></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="#top">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor" opacity=".14"/><path d="M6 12h12a4 4 0 0 1 0 8H8M11 20h11a4 4 0 0 1 0-8h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span>BreezePDF Reader</span>
+          </a>
+          <p>
+            <span class="ko">약 6MB, 광고 없는 100% 로컬 Windows PDF 뷰어.<br>breezepdf.com 및 Google Play의 동명 앱과 무관합니다.</span>
+            <span class="en">A ~6 MB, ad-free, 100% local PDF viewer for Windows.<br>Not affiliated with breezepdf.com or the same-named app on Google Play.</span>
+          </p>
+        </div>
+        <div>
+          <h4><span class="ko">제품</span><span class="en">Product</span></h4>
+          <ul>
+            <li><a href="https://apps.microsoft.com/detail/9P5SMP3GXJ5D" target="_blank" rel="noopener">Microsoft Store</a></li>
+            <li><a href="https://github.com/sadadboy/BreezePDF-Reader/releases/tag/v1.3.0" target="_blank" rel="noopener"><span class="ko">릴리스 v1.3.0 (무료 포터블)</span><span class="en">Release v1.3.0 (free portable)</span></a></li>
+            <li><a href="https://github.com/sadadboy/BreezePDF-Reader" target="_blank" rel="noopener">GitHub <span class="ko">저장소</span><span class="en">repository</span></a></li>
+            <li><a href="https://github.com/sadadboy/BreezePDF-Reader/issues" target="_blank" rel="noopener"><span class="ko">Issues — 버그 제보·제안</span><span class="en">Issues — bug reports &amp; ideas</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span class="ko">문서</span><span class="en">Documents</span></h4>
+          <ul>
+            <li><a href="paperbreeze/privacy.html"><span class="ko">PaperBreeze 개인정보처리방침</span><span class="en">PaperBreeze Privacy Policy</span></a></li>
+            <li><a href="paperbreeze/index.html"><span class="ko">PaperBreeze 문서</span><span class="en">PaperBreeze documents</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Yanghee Park / BreezePDF Reader</span>
+        <span><span class="ko">Windows 10(1809+) · Windows 11 x64 · v1.3.0</span><span class="en">Windows 10 (1809+) · Windows 11 x64 · v1.3.0</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
 </body>
 </html>
