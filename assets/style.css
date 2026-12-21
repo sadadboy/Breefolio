@@ -141,6 +141,26 @@ figcaption { margin-top: 10px; font-size: .875rem; color: var(--muted); }
 .reasons { display: grid; gap: 36px; }
 .reasons article { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 8px 32px; }
 
+/* Demo: the picked tab is highlighted like the headline, its recording plays beside it */
+.demo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(28px, 4vw, 56px); margin-top: 40px; align-items: start; }
+.demo-tabs button {
+  display: block; width: 100%; padding: 16px 16px 18px; border: 0; border-bottom: 1px solid var(--line); background: none;
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: background-color .15s;
+}
+.demo-tabs button:hover { background: var(--paper); }
+.demo-tabs button:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+.demo-tabs [aria-selected="true"], .demo-tabs [aria-selected="true"]:hover { background: var(--marker); color: var(--on-marker); }
+.demo-tabs [aria-selected="true"]:focus-visible { outline-color: var(--on-marker); }
+.demo-name { display: block; font: 700 1.125rem/1.4 var(--display); letter-spacing: -.01em; }
+.demo-pro { margin-left: 6px; padding: .1em .45em 0; border: 1px solid currentColor; border-radius: 3px; font: 400 .75rem/1.4 var(--display); letter-spacing: 0; white-space: nowrap; }
+.demo-desc { display: block; margin-top: 4px; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
+[aria-selected="true"] .demo-desc { color: inherit; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 1088 / 680; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.demo-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 6px; }
+.demo-foot p { padding-top: 10px; }
+.demo-toggle { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink); font: inherit; font-size: .9375rem; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+.demo-toggle:not(.playing) .when-playing, .demo-toggle.playing .when-paused { display: none; }
+
 /* Free features: reading is the point, so it gets the size */
 .band-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; margin-bottom: clamp(40px, 6vw, 72px); }
 .band-head p { color: var(--band-muted); }
@@ -220,7 +240,10 @@ code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; 
   .hero-text { max-width: 36rem; padding-right: 20px; }
 }
 @media (max-width: 760px) {
-  .split, .feat { grid-template-columns: minmax(0, 1fr); }
+  .split, .feat, .demo { grid-template-columns: minmax(0, 1fr); }
+  .demo { gap: 16px; margin-top: 28px; }
+  .demo-tabs button { padding-block: 12px; }
+  .demo-tabs [aria-selected="false"] .demo-desc { display: none; }
   .reasons article { grid-template-columns: minmax(0, 1fr); }
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
   html[data-lang] .gallery figure { grid-row: auto; }
@@ -239,7 +262,7 @@ code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; 
   .figures dd { font-size: 19vw; }
 }
 
-/* The only motion on the page: the highlighter is drawn once */
+/* The only motion besides the demo recordings: the highlighter is drawn once */
 @media (prefers-reduced-motion: no-preference) {
   .mark { animation: draw .55s .25s cubic-bezier(.3, .7, .3, 1) backwards; }
   @keyframes draw { from { background-size: 0 100%; color: var(--ink); } }

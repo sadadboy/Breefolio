@@ -80,4 +80,61 @@
     if (mql.addEventListener) mql.addEventListener("change", onChange);
     else if (mql.addListener) mql.addListener(onChange);
   }
+
+  // Demo tabs: only the picked recording plays, and each file loads on its first pick.
+  var tabs = [].slice.call(document.querySelectorAll('.demo-tabs [role="tab"]'));
+  var demoToggle = document.getElementById("demo-toggle");
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stopped = calm; // set by the visitor's Pause, so scrolling does not start it again
+  var current = 0;
+  function videoOf(tab) { return document.getElementById(tab.getAttribute("aria-controls")).querySelector("video"); }
+  function play(video) {
+    var started = video.play();
+    if (started) started.catch(function () {}); // blocked autoplay: the poster and Play button stay
+  }
+  function pick(index) {
+    current = index;
+    tabs.forEach(function (tab, i) {
+      var on = i === index, video = videoOf(tab);
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
+      if (!on) { video.pause(); if (video.readyState) video.currentTime = 0; return; }
+      if (video.dataset.src) {
+        video.poster = video.dataset.poster;
+        video.src = video.dataset.src;
+        delete video.dataset.src;
+      }
+      if (video.readyState) video.currentTime = 0;
+    });
+    stopped = calm;
+    if (!stopped) play(videoOf(tabs[index]));
+    syncDemoToggle();
+  }
+  function syncDemoToggle() { demoToggle.classList.toggle("playing", !videoOf(tabs[current]).paused); }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { pick(i); });
+    tab.addEventListener("keydown", function (e) {
+      var last = tabs.length - 1;
+      var to = { ArrowRight: i === last ? 0 : i + 1, ArrowDown: i === last ? 0 : i + 1, ArrowLeft: i ? i - 1 : last, ArrowUp: i ? i - 1 : last, Home: 0, End: last }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      pick(to);
+      tabs[to].focus();
+    });
+    ["play", "pause"].forEach(function (name) { videoOf(tab).addEventListener(name, syncDemoToggle); });
+  });
+  demoToggle.addEventListener("click", function () {
+    var video = videoOf(tabs[current]);
+    stopped = !video.paused;
+    if (stopped) video.pause(); else play(video);
+  });
+  // Plays only while it is on screen.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      var video = videoOf(tabs[current]);
+      if (!entries[entries.length - 1].isIntersecting) video.pause();
+      else if (!stopped) play(video);
+    }, { threshold: 0.25 }).observe(document.querySelector(".demo-stage"));
+  }
 })();

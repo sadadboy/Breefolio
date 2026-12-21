@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/screenshot-en.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M4 2h10l5 5v17H4z' fill='%23fff' stroke='%2315191d' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M7 11h18v6H7z' fill='%23ffdf3d'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/style.css?v=2" />
+  <link rel="stylesheet" href="assets/style.css?v=3" />
   <script>
     /* Apply a saved language before first paint to avoid a flash. */
     (function () {
@@ -35,6 +35,7 @@
       </a>
       <nav class="site-nav" aria-label="Sections">
         <a href="#why"><span class="ko">왜 BreezePDF</span><span class="en">Why</span><span class="ja">BreezePDFの特長</span><span class="zh">为什么选它</span></a>
+        <a href="#demo"><span class="ko">데모</span><span class="en">Demo</span><span class="ja">デモ</span><span class="zh">演示</span></a>
         <a href="#features"><span class="ko">기능</span><span class="en">Features</span><span class="ja">機能</span><span class="zh">功能</span></a>
         <a href="#compare"><span class="ko">비교</span><span class="en">Compare</span><span class="ja">比較</span><span class="zh">对比</span></a>
         <a href="#pro"><span class="ko">무료 vs Pro</span><span class="en">Free vs Pro</span><span class="ja">無料版とPro</span><span class="zh">免费版与 Pro</span></a>
@@ -150,6 +151,51 @@
                 <span class="zh">阅读功能全部免费，没有限制。Pro 在 Microsoft Store 一次付清。可以先试用，到保存时再购买。</span>
               </p>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="wrap">
+        <h2 id="demo-title"><span class="ko">실제로 움직이는 모습</span><span class="en">See it running</span><span class="ja">実際の動き</span><span class="zh">实际操作演示</span></h2>
+        <p class="intro"><span class="ko">v1.3.0을 실행해 녹화한 화면입니다. 항목을 누르면 재생됩니다.</span><span class="en">Screen recordings of v1.3.0. Pick one to play it.</span><span class="ja">v1.3.0の実際の画面を録画したものです。項目を選ぶと再生します。</span><span class="zh">v1.3.0 实际运行的录屏。点击项目即可播放。</span></p>
+        <div class="demo">
+          <div class="demo-tabs" role="tablist" aria-labelledby="demo-title">
+            <button type="button" role="tab" id="demo-tab-open-tabs" aria-controls="demo-open-tabs" aria-selected="true">
+              <span class="demo-name"><span class="ko">바로 열기와 탭</span><span class="en">Open fast, switch tabs</span><span class="ja">すぐ開く、タブで切り替え</span><span class="zh">快速打开与标签页</span></span>
+              <span class="demo-desc"><span class="ko">파일을 열면 첫 페이지가 바로 뜹니다. 여러 문서를 탭으로 오갈 수 있습니다.</span><span class="en">The first page is there as soon as you open a file. Keep several documents open and move between tabs.</span><span class="ja">ファイルを開くと最初のページがすぐに出ます。複数の文書をタブで行き来できます。</span><span class="zh">打开文件，第一页马上显示。多个文档可以在标签页之间切换。</span></span>
+            </button>
+            <button type="button" role="tab" id="demo-tab-ocr" aria-controls="demo-ocr" aria-selected="false" tabindex="-1">
+              <span class="demo-name"><span class="ko">오프라인 OCR</span><span class="en">Offline OCR</span><span class="ja">オフラインOCR</span><span class="zh">离线 OCR</span> <span class="demo-pro">Pro</span></span>
+              <span class="demo-desc"><span class="ko">스캔한 페이지의 글자를 PC 안에서 인식합니다. 인식한 글자는 바로 선택할 수 있습니다.</span><span class="en">Recognizes the text on a scanned page, right on your PC. You can select the words straight away.</span><span class="ja">スキャンしたページの文字をPC内で認識します。認識した文字はすぐに選択できます。</span><span class="zh">在本机识别扫描页上的文字，识别后马上就能选中。</span></span>
+            </button>
+            <button type="button" role="tab" id="demo-tab-redact" aria-controls="demo-redact" aria-selected="false" tabindex="-1">
+              <span class="demo-name"><span class="ko">영구 가리기</span><span class="en">Permanent redaction</span><span class="ja">完全な墨消し</span><span class="zh">永久遮盖</span> <span class="demo-pro">Pro</span></span>
+              <span class="demo-desc"><span class="ko">가릴 곳을 표시하고 새 PDF로 저장합니다. 새 파일에는 가린 글자가 남지 않습니다.</span><span class="en">Mark the parts to hide and save a new PDF. The hidden text is not in the new file.</span><span class="ja">隠したい部分に印を付けて、新しいPDFとして保存します。隠した文字は新しいファイルに残りません。</span><span class="zh">标出要遮盖的内容，另存为新的 PDF。新文件里不再包含被遮盖的文字。</span></span>
+            </button>
+            <button type="button" role="tab" id="demo-tab-markdown" aria-controls="demo-markdown" aria-selected="false" tabindex="-1">
+              <span class="demo-name"><span class="ko">마크다운으로 저장</span><span class="en">Save as Markdown</span><span class="ja">Markdownとして保存</span><span class="zh">保存为 Markdown</span></span>
+              <span class="demo-desc"><span class="ko">PDF를 .md 파일로 저장합니다. 제목과 간단한 표의 구조가 남아 AI 도구에 넣기 좋습니다.</span><span class="en">Saves a PDF as an .md file. Headings and simple tables keep their structure, ready for AI tools.</span><span class="ja">PDFを.mdファイルとして保存します。見出しと簡単な表の構造が残るので、AIツールに渡しやすくなります。</span><span class="zh">把 PDF 保存为 .md 文件。标题和简单表格的结构会保留，方便交给 AI 工具使用。</span></span>
+            </button>
+          </div>
+          <div class="demo-stage">
+            <div role="tabpanel" id="demo-open-tabs" aria-labelledby="demo-tab-open-tabs">
+              <video src="assets/demo/open-tabs.mp4" preload="auto" poster="assets/demo/open-tabs-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-open-tabs"></video>
+            </div>
+            <div role="tabpanel" id="demo-ocr" aria-labelledby="demo-tab-ocr" hidden>
+              <video data-src="assets/demo/ocr.mp4" preload="none" data-poster="assets/demo/ocr-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-ocr"></video>
+            </div>
+            <div role="tabpanel" id="demo-redact" aria-labelledby="demo-tab-redact" hidden>
+              <video data-src="assets/demo/redact.mp4" preload="none" data-poster="assets/demo/redact-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-redact"></video>
+            </div>
+            <div role="tabpanel" id="demo-markdown" aria-labelledby="demo-tab-markdown" hidden>
+              <video data-src="assets/demo/markdown.mp4" preload="none" data-poster="assets/demo/markdown-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-markdown"></video>
+            </div>
+            <div class="demo-foot">
+              <p class="small"><span class="ko">영어 UI, 가상의 샘플 문서. 저장 창과 기다리는 부분은 잘라 냈습니다.</span><span class="en">English UI, made-up sample documents. Save dialogs and waits are cut out.</span><span class="ja">英語UI、架空のサンプル文書。保存ダイアログと待ち時間はカットしています。</span><span class="zh">英文界面，虚构的示例文档。保存对话框和等待时间已剪掉。</span></p>
+              <button type="button" class="demo-toggle" id="demo-toggle"><span class="when-paused"><span class="ko">재생</span><span class="en">Play</span><span class="ja">再生</span><span class="zh">播放</span></span><span class="when-playing"><span class="ko">일시정지</span><span class="en">Pause</span><span class="ja">一時停止</span><span class="zh">暂停</span></span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -505,6 +551,6 @@
     </div>
   </footer>
 
-  <script src="assets/site.js?v=2"></script>
+  <script src="assets/site.js?v=3"></script>
 </body>
 </html>
