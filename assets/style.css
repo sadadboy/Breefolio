@@ -192,6 +192,8 @@ thead th.col-us { background: var(--marker); color: var(--on-marker); }
 .packs h3 { font-size: 1.375rem; }
 .packs ul { margin-top: 10px; color: var(--muted); }
 .price { font: 700 clamp(2rem, 4vw, 3rem)/1 var(--display); letter-spacing: -.03em; }
+/* No price yet: drop this class when a number goes in */
+.price-tbd { max-width: 10rem; font: 400 .9375rem/1.6 var(--body); letter-spacing: 0; color: var(--muted); }
 .packs .small { margin-top: 20px; }
 
 /* Screenshots: the current language large, the other three to glance at */
@@ -245,6 +247,7 @@ code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; 
   .demo-tabs button { padding-block: 12px; }
   .demo-tabs [aria-selected="false"] .demo-desc { display: none; }
   .reasons article { grid-template-columns: minmax(0, 1fr); }
+  .packs .price-tbd { grid-column: 1; max-width: none; }
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
   html[data-lang] .gallery figure { grid-row: auto; }
   html[data-lang="ko"] .shot-ko,
