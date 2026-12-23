@@ -5,22 +5,22 @@
   var TEXT = {
     en: {
       title: "Breefolio — a light, ad-free PDF reader for Windows (about 7 MB)",
-      desc: "Breefolio is a local PDF reader for Windows: about 7 MB, first page in about 0.2 seconds, no ads, no login, no uploads. Free from the Microsoft Store. Formerly BreezePDF Reader.",
+      desc: "Breefolio is a local PDF reader for Windows: about 7 MB, first page in about 0.1 seconds, no ads, no login, no uploads. Free from the Microsoft Store. Formerly BreezePDF Reader.",
       dark: "Switch to dark mode", light: "Switch to light mode", nav: "Sections", lang: "Language"
     },
     ko: {
       title: "Breefolio(브리폴리오) — 약 7MB, 광고 없는 Windows PDF 뷰어",
-      desc: "Breefolio(브리폴리오)는 약 7MB, 첫 페이지가 약 0.2초에 열리는 Windows용 로컬 PDF 뷰어입니다. 광고·로그인·파일 업로드 없이 오프라인으로 동작하며 Microsoft Store에서 무료로 받을 수 있습니다. 예전 이름은 BreezePDF Reader입니다.",
+      desc: "Breefolio(브리폴리오)는 약 7MB, 첫 페이지가 약 0.1초에 열리는 Windows용 로컬 PDF 뷰어입니다. 광고·로그인·파일 업로드 없이 오프라인으로 동작하며 Microsoft Store에서 무료로 받을 수 있습니다. 예전 이름은 BreezePDF Reader입니다.",
       dark: "다크 모드로 전환", light: "라이트 모드로 전환", nav: "섹션 이동", lang: "언어"
     },
     ja: {
       title: "Breefolio — 約7MB、広告なしのWindows用PDFビューアー",
-      desc: "Breefolioは約7MB、最初のページが約0.2秒で開くWindows用のローカルPDFビューアーです。広告・ログイン・アップロードなしでオフラインでも動作し、Microsoft Storeから無料で入手できます。旧名称はBreezePDF Readerです。",
+      desc: "Breefolioは約7MB、最初のページが約0.1秒で開くWindows用のローカルPDFビューアーです。広告・ログイン・アップロードなしでオフラインでも動作し、Microsoft Storeから無料で入手できます。旧名称はBreezePDF Readerです。",
       dark: "ダークモードに切り替え", light: "ライトモードに切り替え", nav: "セクション", lang: "言語"
     },
     "zh-CN": {
       title: "Breefolio — 约 7 MB、无广告的 Windows PDF 阅读器",
-      desc: "Breefolio 是一款 Windows 本地 PDF 阅读器：约 7 MB，第一页约 0.2 秒显示，无广告、无登录、无上传，离线可用，可从 Microsoft Store 免费获取。原名 BreezePDF Reader。",
+      desc: "Breefolio 是一款 Windows 本地 PDF 阅读器：约 7 MB，第一页约 0.1 秒显示，无广告、无登录、无上传，离线可用，可从 Microsoft Store 免费获取。原名 BreezePDF Reader。",
       dark: "切换到深色模式", light: "切换到浅色模式", nav: "页面导航", lang: "语言"
     }
   };
