@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://sadadboy.github.io/Breefolio/assets/screenshot-en.png" />
   <link rel="canonical" href="https://sadadboy.github.io/Breefolio/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M4 2h10l5 5v17H4z' fill='%23fff' stroke='%2315191d' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M7 11h18v6H7z' fill='%23ffdf3d'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/style.css?v=4" />
+  <link rel="stylesheet" href="assets/style.css?v=6" />
   <script>
     /* Apply a saved language before first paint to avoid a flash. */
     (function () {
@@ -166,12 +166,24 @@
     <section id="demo">
       <div class="wrap">
         <h2 id="demo-title"><span class="ko">실제로 움직이는 모습</span><span class="en">See it running</span><span class="ja">実際の動き</span><span class="zh">实际操作演示</span></h2>
-        <p class="intro"><span class="ko">이름을 바꾸기 전 버전인 1.3(BreezePDF Reader)을 녹화한 화면입니다. 2.0 화면과 조금 다릅니다. 항목을 누르면 재생됩니다.</span><span class="en">These were recorded with 1.3, when the app was still called BreezePDF Reader, so 2.0 looks slightly different. Pick one to play it.</span><span class="ja">名前が変わる前の1.3（BreezePDF Reader）を録画したものです。2.0の画面とは少し異なります。項目を選ぶと再生します。</span><span class="zh">录自改名前的 1.3 版（BreezePDF Reader），与 2.0 的界面略有不同。点击项目即可播放。</span></p>
+        <p class="intro"><span class="ko">Breefolio 2.0을 녹화한 화면입니다. Pro 표시가 없는 항목은 무료입니다. 항목을 누르면 재생됩니다.</span><span class="en">Recorded with Breefolio 2.0. Everything without a Pro label is free. Pick one to play it.</span><span class="ja">Breefolio 2.0を録画したものです。Proの表示がない項目は無料です。項目を選ぶと再生します。</span><span class="zh">录自 Breefolio 2.0。没有 Pro 标记的项目均为免费功能。点击项目即可播放。</span></p>
         <div class="demo">
           <div class="demo-tabs" role="tablist" aria-labelledby="demo-title">
             <button type="button" role="tab" id="demo-tab-open-tabs" aria-controls="demo-open-tabs" aria-selected="true">
               <span class="demo-name"><span class="ko">바로 열기와 탭</span><span class="en">Open fast, switch tabs</span><span class="ja">すぐ開く、タブで切り替え</span><span class="zh">快速打开与标签页</span></span>
               <span class="demo-desc"><span class="ko">파일을 열면 첫 페이지가 바로 뜹니다. 여러 문서를 탭으로 오갈 수 있습니다.</span><span class="en">The first page is there as soon as you open a file. Keep several documents open and move between tabs.</span><span class="ja">ファイルを開くと最初のページがすぐに出ます。複数の文書をタブで行き来できます。</span><span class="zh">打开文件，第一页马上显示。多个文档可以在标签页之间切换。</span></span>
+            </button>
+            <button type="button" role="tab" id="demo-tab-side-by-side" aria-controls="demo-side-by-side" aria-selected="false" tabindex="-1">
+              <span class="demo-name"><span class="ko">나란히 보기</span><span class="en">Side by side</span><span class="ja">並べて表示</span><span class="zh">并排显示</span></span>
+              <span class="demo-desc"><span class="ko">두 문서를 옆 창에 놓고 함께 스크롤합니다.</span><span class="en">Put two documents next to each other and scroll them together.</span><span class="ja">2つの文書を横に並べて、一緒にスクロールします。</span><span class="zh">两份文档左右并列，同步滚动。</span></span>
+            </button>
+            <button type="button" role="tab" id="demo-tab-find-words" aria-controls="demo-find-words" aria-selected="false" tabindex="-1">
+              <span class="demo-name"><span class="ko">나뉜 낱말도 찾기</span><span class="en">Find split words</span><span class="ja">分かれた単語も検索</span><span class="zh">断开的单词也能找到</span></span>
+              <span class="demo-desc"><span class="ko">줄 끝에서 하이픈으로 나뉜 영어 낱말도 한 낱말로 찾습니다.</span><span class="en">An English word split by a hyphen at a line end is found as one word.</span><span class="ja">行末のハイフンで分かれた英単語も、1つの単語として見つかります。</span><span class="zh">行末用连字符断开的英文单词，也会当作一个单词找到。</span></span>
+            </button>
+            <button type="button" role="tab" id="demo-tab-markdown" aria-controls="demo-markdown" aria-selected="false" tabindex="-1">
+              <span class="demo-name"><span class="ko">마크다운으로 저장</span><span class="en">Save as Markdown</span><span class="ja">Markdownとして保存</span><span class="zh">保存为 Markdown</span></span>
+              <span class="demo-desc"><span class="ko">PDF를 .md 파일로 저장합니다. 제목과 간단한 표의 구조가 남아 AI 도구에 넣기 좋습니다.</span><span class="en">Saves a PDF as an .md file. Headings and simple tables keep their structure, ready for AI tools.</span><span class="ja">PDFを.mdファイルとして保存します。見出しと簡単な表の構造が残るので、AIツールに渡しやすくなります。</span><span class="zh">把 PDF 保存为 .md 文件。标题和简单表格的结构会保留，方便交给 AI 工具使用。</span></span>
             </button>
             <button type="button" role="tab" id="demo-tab-ocr" aria-controls="demo-ocr" aria-selected="false" tabindex="-1">
               <span class="demo-name"><span class="ko">오프라인 OCR</span><span class="en">Offline OCR</span><span class="ja">オフラインOCR</span><span class="zh">离线 OCR</span> <span class="demo-pro">Pro</span></span>
@@ -181,14 +193,27 @@
               <span class="demo-name"><span class="ko">영구 가리기</span><span class="en">Permanent redaction</span><span class="ja">完全な墨消し</span><span class="zh">永久涂黑</span> <span class="demo-pro">Pro</span></span>
               <span class="demo-desc"><span class="ko">가릴 곳을 표시하고 새 PDF로 저장합니다. 새 파일에는 가린 글자가 남지 않습니다.</span><span class="en">Mark the parts to hide and save a new PDF. The hidden text is not in the new file.</span><span class="ja">隠したい部分に印を付けて、新しいPDFとして保存します。隠した文字は新しいファイルに残りません。</span><span class="zh">标出要涂黑的内容，另存为新的 PDF。新文件里不再包含被涂黑的文字。</span></span>
             </button>
-            <button type="button" role="tab" id="demo-tab-markdown" aria-controls="demo-markdown" aria-selected="false" tabindex="-1">
-              <span class="demo-name"><span class="ko">마크다운으로 저장</span><span class="en">Save as Markdown</span><span class="ja">Markdownとして保存</span><span class="zh">保存为 Markdown</span></span>
-              <span class="demo-desc"><span class="ko">PDF를 .md 파일로 저장합니다. 제목과 간단한 표의 구조가 남아 AI 도구에 넣기 좋습니다.</span><span class="en">Saves a PDF as an .md file. Headings and simple tables keep their structure, ready for AI tools.</span><span class="ja">PDFを.mdファイルとして保存します。見出しと簡単な表の構造が残るので、AIツールに渡しやすくなります。</span><span class="zh">把 PDF 保存为 .md 文件。标题和简单表格的结构会保留，方便交给 AI 工具使用。</span></span>
+            <button type="button" role="tab" id="demo-tab-pii-redact" aria-controls="demo-pii-redact" aria-selected="false" tabindex="-1">
+              <span class="demo-name"><span class="ko">개인정보 찾아 가리기</span><span class="en">Find and redact personal data</span><span class="ja">個人情報を探して墨消し</span><span class="zh">查找并涂黑个人信息</span> <span class="demo-pro">Pro</span></span>
+              <span class="demo-desc"><span class="ko">전화·이메일·카드번호 등을 찾아 목록으로 보여 주고, 고른 것에 가리기 표시를 넣습니다. 놓칠 수 있으니 직접 확인하세요.</span><span class="en">Lists phone numbers, e-mails, card numbers and more, then marks the ones you keep checked. It can miss some, so check the pages yourself.</span><span class="ja">電話番号・メール・カード番号などを一覧にし、選んだものを墨消しに指定します。見落としもあるため、ご自身でも確認してください。</span><span class="zh">列出电话、邮箱、卡号等信息，并把选中的标记为涂黑。可能有遗漏，请自行核对。</span></span>
+            </button>
+            <button type="button" role="tab" id="demo-tab-compare" aria-controls="demo-compare" aria-selected="false" tabindex="-1">
+              <span class="demo-name"><span class="ko">두 PDF 비교</span><span class="en">Compare two PDFs</span><span class="ja">2つのPDFの比較</span><span class="zh">比较两个 PDF</span> <span class="demo-pro">Pro</span></span>
+              <span class="demo-desc"><span class="ko">두 문서를 나란히 놓은 새 PDF를 만듭니다. 없어진 말은 왼쪽에 빨강, 새 말은 오른쪽에 초록입니다.</span><span class="en">Makes a new PDF with both versions side by side: removed words in red on the left, new words in green on the right.</span><span class="ja">2つの文書を並べた新しいPDFを作ります。なくなった語は左に赤、新しい語は右に緑で示します。</span><span class="zh">生成一份左右并排的新 PDF：删除的词在左侧标红，新增的词在右侧标绿。</span></span>
             </button>
           </div>
           <div class="demo-stage">
             <div role="tabpanel" id="demo-open-tabs" aria-labelledby="demo-tab-open-tabs">
               <video src="assets/demo/open-tabs.mp4" preload="auto" poster="assets/demo/open-tabs-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-open-tabs"></video>
+            </div>
+            <div role="tabpanel" id="demo-side-by-side" aria-labelledby="demo-tab-side-by-side" hidden>
+              <video data-src="assets/demo/side-by-side.mp4" preload="none" data-poster="assets/demo/side-by-side-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-side-by-side"></video>
+            </div>
+            <div role="tabpanel" id="demo-find-words" aria-labelledby="demo-tab-find-words" hidden>
+              <video data-src="assets/demo/find-words.mp4" preload="none" data-poster="assets/demo/find-words-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-find-words"></video>
+            </div>
+            <div role="tabpanel" id="demo-markdown" aria-labelledby="demo-tab-markdown" hidden>
+              <video data-src="assets/demo/markdown.mp4" preload="none" data-poster="assets/demo/markdown-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-markdown"></video>
             </div>
             <div role="tabpanel" id="demo-ocr" aria-labelledby="demo-tab-ocr" hidden>
               <video data-src="assets/demo/ocr.mp4" preload="none" data-poster="assets/demo/ocr-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-ocr"></video>
@@ -196,11 +221,14 @@
             <div role="tabpanel" id="demo-redact" aria-labelledby="demo-tab-redact" hidden>
               <video data-src="assets/demo/redact.mp4" preload="none" data-poster="assets/demo/redact-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-redact"></video>
             </div>
-            <div role="tabpanel" id="demo-markdown" aria-labelledby="demo-tab-markdown" hidden>
-              <video data-src="assets/demo/markdown.mp4" preload="none" data-poster="assets/demo/markdown-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-markdown"></video>
+            <div role="tabpanel" id="demo-pii-redact" aria-labelledby="demo-tab-pii-redact" hidden>
+              <video data-src="assets/demo/pii-redact.mp4" preload="none" data-poster="assets/demo/pii-redact-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-pii-redact"></video>
+            </div>
+            <div role="tabpanel" id="demo-compare" aria-labelledby="demo-tab-compare" hidden>
+              <video data-src="assets/demo/compare.mp4" preload="none" data-poster="assets/demo/compare-poster.webp" width="1088" height="680" muted loop playsinline aria-labelledby="demo-tab-compare"></video>
             </div>
             <div class="demo-foot">
-              <p class="small"><span class="ko">1.3 화면, 영어 UI, 가상의 샘플 문서. 저장 창과 기다리는 부분은 잘라 냈습니다.</span><span class="en">Version 1.3, English UI, made-up sample documents. Save dialogs and waits are cut out.</span><span class="ja">1.3の画面、英語UI、架空のサンプル文書。保存ダイアログと待ち時間はカットしています。</span><span class="zh">1.3 版画面，英文界面，虚构的示例文档。保存对话框和等待时间已剪掉。</span></p>
+              <p class="small"><span class="ko">Breefolio 2.0 실제 화면, 영어 UI, 가상의 샘플 문서. 파일 창과 기다리는 부분은 잘라 냈습니다.</span><span class="en">Actual Breefolio 2.0, English UI, made-up sample documents. File dialogs and waits are cut out.</span><span class="ja">Breefolio 2.0の実際の画面、英語UI、架空のサンプル文書。ファイル選択画面と待ち時間はカットしています。</span><span class="zh">Breefolio 2.0 实际画面，英文界面，虚构的示例文档。文件对话框和等待时间已剪掉。</span></p>
               <button type="button" class="demo-toggle" id="demo-toggle"><span class="when-paused"><span class="ko">재생</span><span class="en">Play</span><span class="ja">再生</span><span class="zh">播放</span></span><span class="when-playing"><span class="ko">일시정지</span><span class="en">Pause</span><span class="ja">一時停止</span><span class="zh">暂停</span></span></button>
             </div>
           </div>
@@ -608,6 +636,6 @@
     </div>
   </footer>
 
-  <script src="assets/site.js?v=5"></script>
+  <script src="assets/site.js?v=6"></script>
 </body>
 </html>

@@ -144,7 +144,7 @@ figcaption { margin-top: 10px; font-size: .875rem; color: var(--muted); }
 /* Demo: the picked tab is highlighted like the headline, its recording plays beside it */
 .demo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(28px, 4vw, 56px); margin-top: 40px; align-items: start; }
 .demo-tabs button {
-  display: block; width: 100%; padding: 16px 16px 18px; border: 0; border-bottom: 1px solid var(--line); background: none;
+  display: block; width: 100%; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: none;
   color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: background-color .15s;
 }
 .demo-tabs button:hover { background: var(--paper); }
@@ -155,6 +155,7 @@ figcaption { margin-top: 10px; font-size: .875rem; color: var(--muted); }
 .demo-pro { margin-left: 6px; padding: .1em .45em 0; border: 1px solid currentColor; border-radius: 3px; font: 400 .75rem/1.4 var(--display); letter-spacing: 0; white-space: nowrap; }
 .demo-desc { display: block; margin-top: 4px; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
 [aria-selected="true"] .demo-desc { color: inherit; }
+.demo-tabs [aria-selected="false"] .demo-desc { display: none; }
 .demo video { display: block; width: 100%; height: auto; aspect-ratio: 1088 / 680; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 .demo-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 6px; }
 .demo-foot p { padding-top: 10px; }
@@ -245,7 +246,7 @@ code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; 
   .split, .feat, .demo { grid-template-columns: minmax(0, 1fr); }
   .demo { gap: 16px; margin-top: 28px; }
   .demo-tabs button { padding-block: 12px; }
-  .demo-tabs [aria-selected="false"] .demo-desc { display: none; }
+  .demo-stage { order: -1; } /* the recording stays in view above the list */
   .reasons article { grid-template-columns: minmax(0, 1fr); }
   .packs .price-tbd { grid-column: 1; max-width: none; }
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
