@@ -130,10 +130,10 @@ figcaption { margin-top: 10px; font-size: .875rem; color: var(--muted); }
 
 /* Three exact figures, set large */
 #why { background: var(--paper); }
-.figures { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: start; gap: 40px clamp(24px, 4vw, 48px); margin-bottom: 16px; }
+.figures { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 48px; margin-bottom: 16px; }
 .figures > div { display: flex; flex-direction: column-reverse; }
-.figures dd { font: 700 clamp(3.75rem, 8vw, 7rem)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; margin-left: -.04em; }
-.figures dt { margin-top: 12px; color: var(--muted); }
+.figures dd { font: 700 clamp(3.75rem, 10vw, 8.5rem)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; margin-left: -.04em; }
+.figures dt { margin-top: 12px; color: var(--muted); max-width: 24rem; }
 .figures-note { max-width: 48rem; margin-bottom: clamp(72px, 9vw, 120px); }
 
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px clamp(32px, 6vw, 88px); align-items: start; }
@@ -244,7 +244,6 @@ code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; 
   .hero-text { max-width: 36rem; padding-right: 20px; }
 }
 @media (max-width: 760px) {
-  .figures { display: flex; flex-wrap: wrap; justify-content: space-between; }
   .split, .feat, .demo { grid-template-columns: minmax(0, 1fr); }
   .demo { gap: 16px; margin-top: 28px; }
   .demo-tabs button { padding-block: 12px; }
