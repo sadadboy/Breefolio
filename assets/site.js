@@ -42,11 +42,11 @@
 
   // GitHub portable download count. downloads.json is refreshed by .github/workflows/update-downloads.yml;
   // the HTML keeps the last known number so it still shows without JS.
-  var dlTotal = document.getElementById("download-total");
+  var dlTotals = document.querySelectorAll(".dl-total");
   var dlData = null;
   function renderDownloads() {
     if (!dlData) return;
-    if (dlTotal && typeof dlData.total === "number") dlTotal.textContent = dlData.total.toLocaleString("en-US");
+    [].forEach.call(dlTotals, function (el) { el.textContent = dlData.total.toLocaleString("en-US"); });
     if (dlData.updated_at) {
       var d = new Date(dlData.updated_at), day = "";
       if (!isNaN(d)) {
@@ -63,7 +63,7 @@
       }
     }
   }
-  if (dlTotal && window.fetch) {
+  if (dlTotals.length && window.fetch) {
     fetch("downloads.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && typeof d.total === "number") { dlData = d; renderDownloads(); } })
