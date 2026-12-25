@@ -37,6 +37,37 @@
     document.querySelector(".lang").setAttribute("aria-label", text().lang);
     langBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang)); });
     syncThemeButton();
+    renderDownloads();
+  }
+
+  // GitHub portable download count. downloads.json is refreshed by .github/workflows/update-downloads.yml;
+  // the HTML keeps the last known number so it still shows without JS.
+  var dlTotal = document.getElementById("download-total");
+  var dlData = null;
+  function renderDownloads() {
+    if (!dlData) return;
+    if (dlTotal && typeof dlData.total === "number") dlTotal.textContent = dlData.total.toLocaleString("en-US");
+    if (dlData.updated_at) {
+      var d = new Date(dlData.updated_at), day = "";
+      if (!isNaN(d)) {
+        try {
+          day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+        } catch (e) { day = dlData.updated_at.slice(0, 10); }
+      }
+      if (day) {
+        var tpl = { en: "as of {d}", ko: "{d} 기준", ja: "{d} 時点", "zh-CN": "截至 {d}" };
+        [].forEach.call(document.querySelectorAll(".dl-date"), function (el) {
+          var l = el.getAttribute("data-lang") || root.getAttribute("data-lang");
+          el.textContent = (tpl[l] || tpl.en).replace("{d}", day);
+        });
+      }
+    }
+  }
+  if (dlTotal && window.fetch) {
+    fetch("downloads.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && typeof d.total === "number") { dlData = d; renderDownloads(); } })
+      .catch(function () {});
   }
 
   langBtns.forEach(function (b) {

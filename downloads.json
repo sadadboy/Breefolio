@@ -1,0 +1,39 @@
+{
+  "total": 188,
+  "breefolio": 31,
+  "legacy": 157,
+  "updated_at": "2026-12-25T09:28:27Z",
+  "scope": "GitHub Releases asset downloads (sadadboy/Breefolio + sadadboy/BreezePDF-Reader). Microsoft Store installs are not included.",
+  "releases": [
+    {
+      "repo": "sadadboy/Breefolio",
+      "tag": "v2.0.2",
+      "asset": "Breefolio-Free-v2.0.2-win-x64.zip",
+      "download_count": 7
+    },
+    {
+      "repo": "sadadboy/Breefolio",
+      "tag": "v2.0.0",
+      "asset": "Breefolio-Free-v2.0.0-win-x64.zip",
+      "download_count": 24
+    },
+    {
+      "repo": "sadadboy/BreezePDF-Reader",
+      "tag": "v1.3.0",
+      "asset": "BreezePDF-Reader-Free-v1.3.0-win-x64.zip",
+      "download_count": 92
+    },
+    {
+      "repo": "sadadboy/BreezePDF-Reader",
+      "tag": "v1.1.1",
+      "asset": "BreezePDF-Reader-Free-v1.1.1-win-x64.zip",
+      "download_count": 27
+    },
+    {
+      "repo": "sadadboy/BreezePDF-Reader",
+      "tag": "v1.1.0",
+      "asset": "BreezePDF-Reader-Free-v1.1.0-win-x64.zip",
+      "download_count": 38
+    }
+  ]
+}
