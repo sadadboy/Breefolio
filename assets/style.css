@@ -134,6 +134,7 @@ figcaption { margin-top: 10px; font-size: .875rem; color: var(--muted); }
 .figures > div { display: flex; flex-direction: column-reverse; }
 .figures dd { font: 700 clamp(3.75rem, 10vw, 8.5rem)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; margin-left: -.04em; }
 .figures dt { margin-top: 12px; color: var(--muted); max-width: 24rem; }
+.figures .dl-date { white-space: nowrap; }
 .figures-note { max-width: 48rem; margin-bottom: clamp(72px, 9vw, 120px); }
 
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px clamp(32px, 6vw, 88px); align-items: start; }
