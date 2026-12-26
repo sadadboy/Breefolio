@@ -1,15 +1,15 @@
 {
-  "total": 188,
-  "breefolio": 31,
+  "total": 196,
+  "breefolio": 39,
   "legacy": 157,
-  "updated_at": "2026-12-25T09:28:27Z",
+  "updated_at": "2026-12-26T02:49:44Z",
   "scope": "GitHub Releases asset downloads (sadadboy/Breefolio + sadadboy/BreezePDF-Reader). Microsoft Store installs are not included.",
   "releases": [
     {
       "repo": "sadadboy/Breefolio",
       "tag": "v2.0.2",
       "asset": "Breefolio-Free-v2.0.2-win-x64.zip",
-      "download_count": 7
+      "download_count": 15
     },
     {
       "repo": "sadadboy/Breefolio",
