@@ -162,6 +162,7 @@ button + .demo-group { padding-top: 20px; }
 [aria-selected="true"] .demo-desc { color: inherit; }
 .demo-tabs [aria-selected="false"] .demo-desc { display: none; }
 .demo video { display: block; width: 100%; height: auto; aspect-ratio: 1088 / 680; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.demo-stage { position: sticky; top: 80px; }
 .demo-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 6px; }
 .demo-foot p { padding-top: 10px; }
 .try { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 4vw, 56px); margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); align-items: center; }
@@ -259,10 +260,10 @@ code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; 
   .hero-text { max-width: 36rem; padding-right: 20px; }
 }
 @media (max-width: 760px) {
-  .split, .feat, .demo, .try { grid-template-columns: minmax(0, 1fr); }
-  .demo { gap: 16px; margin-top: 28px; }
+  .split, .feat, .try { grid-template-columns: minmax(0, 1fr); }
+  .demo { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-top: 28px; }
   .demo-tabs button { padding-block: 12px; }
-  .demo-stage { order: -1; } /* the recording stays in view above the list */
+  .demo-stage { order: -1; position: static; }
   .reasons article { grid-template-columns: minmax(0, 1fr); }
   .packs .price-tbd { grid-column: 1; max-width: none; }
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
@@ -286,6 +287,11 @@ code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; 
   #pro table { min-width: 0; font-size: .875rem; }
   #pro tbody th { width: 54%; padding-right: 12px; }
   th.col-us, td.col-us { padding-left: 10px; }
+}
+/* On phones the recording stays on screen while you pick from the long list below it */
+@media (max-width: 760px) and (min-height: 600px) {
+  .demo-stage { position: sticky; top: 0; z-index: 1; padding-block: 8px; background: var(--bg); }
+  .demo-tabs button { scroll-margin-top: 320px; }
 }
 @media (max-width: 480px) {
   .brand-sub { display: none; }
