@@ -84,8 +84,7 @@ kbd {
 .header-inner { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 28px); min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.125rem/1 var(--display); text-decoration: none; white-space: nowrap; }
 .brand:hover { background: none; color: inherit; }
-.brand svg { width: 28px; height: 26px; flex: none; }
-.brand-stroke { fill: var(--marker); }
+.brand img { width: 28px; height: 28px; flex: none; }
 .brand-sub { font-weight: 400; }
 .site-nav { display: flex; gap: clamp(12px, 1.4vw, 20px); margin-left: auto; font-size: .9375rem; }
 .site-nav a { padding: 8px 2px; text-decoration: none; white-space: nowrap; }
