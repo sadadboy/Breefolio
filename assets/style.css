@@ -272,7 +272,17 @@ code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; 
   html[data-lang="zh-CN"] .shot-zh-CN { grid-column: 1 / -1; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   th, td { padding-right: 12px; }
-  #compare tbody th { width: 6rem; }
+  /* Three products side by side without scrolling: each row's label sits above its cells */
+  #compare .scroll { overflow: visible; }
+  #compare table { display: block; min-width: 0; font-size: .8125rem; line-height: 1.55; }
+  #compare :is(thead, tbody) { display: block; }
+  #compare thead { position: sticky; top: 0; background: var(--bg); }
+  #compare tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  #compare thead tr { border-bottom: 2px solid var(--ink); }
+  #compare :is(th, td) { padding: 6px 8px 14px; border: 0; }
+  #compare thead th { padding-block: 10px; }
+  #compare thead th:first-child { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; }
+  #compare tbody th { grid-column: 1 / -1; width: auto; padding-block: 12px 0; font-size: .875rem; }
   #pro table { min-width: 0; font-size: .875rem; }
   #pro tbody th { width: 54%; padding-right: 12px; }
   th.col-us, td.col-us { padding-left: 10px; }
