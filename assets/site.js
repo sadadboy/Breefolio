@@ -43,7 +43,9 @@
 
   // GitHub portable download count, read live from the GitHub API. downloads.json is a hand-updated copy for when
   // that fails (60 requests an hour per visitor IP); the HTML keeps a last known number for visitors without JS.
+  // The portable's version comes from the same answer; without it the links just carry no version.
   var dlTotals = document.querySelectorAll(".dl-total");
+  var dlVersions = document.querySelectorAll(".dl-version");
   var dlData = null;
   function renderDownloads() {
     if (!dlData) return;
@@ -64,7 +66,7 @@
       }
     }
   }
-  if (dlTotals.length && window.fetch) {
+  if (dlVersions.length && window.fetch) {
     var getJson = function (url) {
       return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     };
@@ -73,6 +75,8 @@
     }))
       .then(function (repos) {
         var total = 0;
+        var latest = repos[0].filter(function (r) { return !r.draft && !r.prerelease; })[0]; // newest first, as releases/latest
+        if (latest) [].forEach.call(dlVersions, function (el) { el.textContent = latest.tag_name.replace(/^v/, ""); });
         repos.forEach(function (releases) {
           releases.forEach(function (r) { r.assets.forEach(function (a) { total += a.download_count; }); });
         });
