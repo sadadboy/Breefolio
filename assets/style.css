@@ -165,6 +165,9 @@ button + .demo-group { padding-top: 20px; }
 .demo video { display: block; width: 100%; height: auto; aspect-ratio: 1088 / 680; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 .demo-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 6px; }
 .demo-foot p { padding-top: 10px; }
+.try { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 4vw, 56px); margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); align-items: center; }
+.try h3 + p { margin-top: 8px; color: var(--muted); }
+.try .small { margin-top: 8px; }
 .demo-toggle { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink); font: inherit; font-size: .9375rem; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
 .demo-toggle:not(.playing) .when-playing, .demo-toggle.playing .when-paused { display: none; }
 
@@ -257,7 +260,7 @@ code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; 
   .hero-text { max-width: 36rem; padding-right: 20px; }
 }
 @media (max-width: 760px) {
-  .split, .feat, .demo { grid-template-columns: minmax(0, 1fr); }
+  .split, .feat, .demo, .try { grid-template-columns: minmax(0, 1fr); }
   .demo { gap: 16px; margin-top: 28px; }
   .demo-tabs button { padding-block: 12px; }
   .demo-stage { order: -1; } /* the recording stays in view above the list */
