@@ -31,8 +31,9 @@
     if (!TEXT.hasOwnProperty(lang)) lang = "en";
     root.setAttribute("data-lang", lang);
     root.setAttribute("lang", lang);
-    document.title = text().title;
-    document.querySelector('meta[name="description"]').setAttribute("content", text().desc);
+    var page = (window.PAGE_TEXT || {})[lang] || [text().title, text().desc]; // a page other than the landing page brings its own
+    document.title = page[0];
+    document.querySelector('meta[name="description"]').setAttribute("content", page[1]);
     document.querySelector(".site-nav").setAttribute("aria-label", text().nav);
     document.querySelector(".lang").setAttribute("aria-label", text().lang);
     langBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang)); });
@@ -127,6 +128,7 @@
   // Demo tabs: only the picked recording plays, and each file loads on its first pick.
   var tabs = [].slice.call(document.querySelectorAll('.demo-tabs [role="tab"]'));
   var demoToggle = document.getElementById("demo-toggle");
+  if (!demoToggle) return; // pro-help.html has no demos
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var stopped = calm; // set by the visitor's Pause, so scrolling does not start it again
   var current = 0;

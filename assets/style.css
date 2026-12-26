@@ -223,7 +223,13 @@ html[data-lang="zh-CN"] .shot-zh-CN { order: -1; grid-row: span 3; }
 .faq details[open] summary::after { content: "\2212"; }
 .faq summary:hover { text-decoration: underline; text-underline-offset: .25em; }
 .answer { max-width: 42rem; padding-bottom: 24px; }
-.answer p + p { margin-top: 12px; }
+.answer p + p, .answer :is(ol, ul) + p, .answer p + ul { margin-top: 12px; }
+.answer :is(ol, ul) { margin: 0; padding-left: 1.5em; }
+.answer ol { list-style: decimal; }
+.answer ul { list-style: disc; }
+.answer li + li { margin-top: 8px; }
+.pro-help { margin-top: 20px; }
+.page-title { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.2; letter-spacing: -.025em; }
 code { font-family: Consolas, ui-monospace, Menlo, monospace; font-size: .92em; }
 
 /* Footer */
