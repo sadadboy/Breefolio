@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Breefolio — a light, ad-free PDF reader for Windows (about 7 MB)</title>
-  <meta name="description" content="Breefolio is a local PDF reader for Windows: about 7 MB, first page in under 0.2 seconds, no ads, no login, no uploads. Free from the Microsoft Store. Formerly BreezePDF Reader." />
+  <meta name="description" content="Breefolio is a local PDF reader for Windows: about 7 MB, first page in under 0.2 seconds, no ads, no login, no uploads. Free from the Microsoft Store." />
   <meta name="color-scheme" content="light dark" />
   <meta property="og:title" content="Breefolio — a light, ad-free PDF reader for Windows (about 7 MB)" />
   <meta property="og:description" content="About 7 MB, first page in under 0.2 seconds. A local PDF reader for Windows with no ads, login or uploads." />
@@ -18,11 +18,6 @@
     /* Apply a saved language before first paint to avoid a flash. */
     (function () {
       try {
-        // Settings saved under the old name (same origin) move to the new keys once.
-        ["lang", "theme"].forEach(function (k) {
-          var old = localStorage.getItem("breezepdf-" + k);
-          if (old && !localStorage.getItem("breefolio-" + k)) localStorage.setItem("breefolio-" + k, old);
-        });
         var l = localStorage.getItem("breefolio-lang");
         if (["en", "ko", "ja", "zh-CN"].indexOf(l) > -1) { document.documentElement.setAttribute("data-lang", l); document.documentElement.setAttribute("lang", l); }
         var t = localStorage.getItem("breefolio-theme");
@@ -95,10 +90,10 @@
         <figcaption><span class="ko">2.0 실제 화면, 한국어 UI. 문서는 가상의 샘플입니다.</span><span class="en">Actual 2.0 window, English UI. The documents are made-up samples.</span><span class="ja">2.0の実際の画面、日本語UI。文書は架空のサンプルです。</span><span class="zh">2.0 实际画面，简体中文界面。文档为虚构示例。</span></figcaption>
       </figure>
       <p class="small hero-note">
-        <span class="ko">Microsoft Store판 v2.1, Windows 10(2004 이상)/11 x64. 읽기 기능은 모두 무료이고, Pro는 필요할 때 한 번만 사면 됩니다. 구독이 아닙니다. 포터블에는 무료 기능만 있고 Pro는 없습니다. Breefolio는 BreezePDF Reader의 새 이름입니다.</span>
-        <span class="en">v2.1 in the Microsoft Store, for Windows 10 (2004+) and 11, x64. All reading features are free. Pro packs are optional, one-time purchases with no subscription. The portable build has the free features only, without Pro. Breefolio is the new name of BreezePDF Reader.</span>
-        <span class="ja">Microsoft Store版はv2.1、Windows 10（2004以降）/11 x64対応。閲覧機能はすべて無料です。Proパックは必要なときに一度だけ購入するもので、サブスクリプションではありません。ポータブル版は無料機能のみで、Proは使えません。BreefolioはBreezePDF Readerの新しい名前です。</span>
-        <span class="zh">Microsoft Store 版为 v2.1，适用于 Windows 10（2004 及以上）/11 x64。阅读功能全部免费。Pro 扩展包可按需购买，一次付费，不是订阅。便携版仅含免费功能，不含 Pro。Breefolio 是 BreezePDF Reader 的新名称。</span>
+        <span class="ko">Microsoft Store판 v2.1, Windows 10(2004 이상)/11 x64. 읽기 기능은 모두 무료이고, Pro는 필요할 때 한 번만 사면 됩니다. 구독이 아닙니다. 포터블에는 무료 기능만 있고 Pro는 없습니다.</span>
+        <span class="en">v2.1 in the Microsoft Store, for Windows 10 (2004+) and 11, x64. All reading features are free. Pro packs are optional, one-time purchases with no subscription. The portable build has the free features only, without Pro.</span>
+        <span class="ja">Microsoft Store版はv2.1、Windows 10（2004以降）/11 x64対応。閲覧機能はすべて無料です。Proパックは必要なときに一度だけ購入するもので、サブスクリプションではありません。ポータブル版は無料機能のみで、Proは使えません。</span>
+        <span class="zh">Microsoft Store 版为 v2.1，适用于 Windows 10（2004 及以上）/11 x64。阅读功能全部免费。Pro 扩展包可按需购买，一次付费，不是订阅。便携版仅含免费功能，不含 Pro。</span>
       </p>
     </section>
 
@@ -613,13 +608,6 @@
           <p><a href="https://github.com/sadadboy/Breefolio/issues" target="_blank" rel="noopener"><span class="ko">다른 질문은 GitHub Issues에 남겨 주세요</span><span class="en">Ask anything else on GitHub Issues</span><span class="ja">ほかの質問はGitHub Issuesへどうぞ</span><span class="zh">其他问题请在 GitHub Issues 提出</span></a></p>
         </div>
         <div class="faq">
-          <details open>
-            <summary><span class="ko">BreezePDF Reader와 같은 앱인가요?</span><span class="en">Is this the same app as BreezePDF Reader?</span><span class="ja">BreezePDF Readerと同じアプリですか？</span><span class="zh">它和 BreezePDF Reader 是同一个应用吗？</span></summary>
-            <div class="answer">
-              <p><span class="ko">네. BreezePDF Reader의 이름이 Breefolio로 바뀌었습니다. 쓰던 설정과 구매 내역은 그대로 이어집니다. 작업 표시줄에 고정해 둔 예전 아이콘은 다시 고정해야 합니다.</span><span class="en">Yes. BreezePDF Reader is now called Breefolio. Your settings and purchases carry over. If you had pinned the old icon to the taskbar, pin it again.</span><span class="ja">はい。BreezePDF Readerの名前がBreefolioに変わりました。設定と購入内容はそのまま引き継がれます。タスクバーにピン留めしていた以前のアイコンは、もう一度ピン留めしてください。</span><span class="zh">是的。BreezePDF Reader 已更名为 Breefolio，原有设置和购买记录都会保留。如果曾把旧图标固定在任务栏，需要重新固定。</span></p>
-              <p><span class="ko">웹사이트 breezepdf.com, Google Play의 BreezePDF 앱과는 무관합니다.</span><span class="en">It has nothing to do with the website breezepdf.com or the BreezePDF app on Google Play.</span><span class="ja">Webサイトbreezepdf.comやGoogle PlayのBreezePDFアプリとは無関係です。</span><span class="zh">它与网站 breezepdf.com 以及 Google Play 上的 BreezePDF 应用无关。</span></p>
-            </div>
-          </details>
           <details>
             <summary><span class="ko">2.0에서 무엇이 달라졌나요?</span><span class="en">What changed in 2.0?</span><span class="ja">2.0で何が変わりましたか？</span><span class="zh">2.0 有哪些变化？</span></summary>
             <div class="answer">
@@ -656,7 +644,7 @@
             <div class="answer">
               <p><span class="ko">Microsoft Store에서 설치하거나, 무료 기능만 있는 포터블을 쓸 수 있습니다. 포터블은 GitHub Releases의 최신 버전에서 <code>Breefolio-Free-v<span class="dl-version">…</span>-win-x64.zip</code>을 내려받아 압축을 풀고 실행하세요. 포터블은 설치 과정도 VC++ 재배포 패키지도 필요 없습니다.</span><span class="en">Install it from the Microsoft Store, or use the portable build, which has the free features only: download <code>Breefolio-Free-v<span class="dl-version">…</span>-win-x64.zip</code> from the latest version on GitHub Releases, unzip it and run the app. The portable build needs no installation and no VC++ redistributable.</span><span class="ja">Microsoft Storeからインストールするか、無料機能のみのポータブル版を使えます。ポータブル版はGitHub Releasesの最新版から<code>Breefolio-Free-v<span class="dl-version">…</span>-win-x64.zip</code>をダウンロードし、展開して実行してください。ポータブル版はインストール作業もVC++再頒布可能パッケージも不要です。</span><span class="zh">可从 Microsoft Store 安装，也可使用仅含免费功能的便携版：从 GitHub Releases 的最新版本下载 <code>Breefolio-Free-v<span class="dl-version">…</span>-win-x64.zip</code>，解压后直接运行。便携版无需安装，也不需要 VC++ 运行库。</span></p>
               <p><span class="ko">포터블 실행 파일에는 코드 서명이 없어 처음 실행할 때 Windows SmartScreen 경고가 뜰 수 있습니다. 이때 ‘추가 정보’ → ‘실행’을 선택하세요. Microsoft Store 설치본에는 해당하지 않습니다.</span><span class="en">The portable executable is not code-signed, so Windows SmartScreen may warn you on first launch. Choose “More info” → “Run anyway”. This does not apply to the Microsoft Store version.</span><span class="ja">ポータブル版の実行ファイルにはコード署名がないため、初回起動時にWindows SmartScreenの警告が出ることがあります。その場合は「詳細情報」→「実行」を選んでください。Microsoft Store版では関係ありません。</span><span class="zh">便携版的可执行文件没有代码签名，首次运行时 Windows SmartScreen 可能会发出警告。这时请选择“更多信息”→“仍要运行”。Microsoft Store 版不受影响。</span></p>
-              <p><span class="ko">다운로드 수(<span class="dl-date" data-lang="ko">2026-12-26 기준</span>)는 BreezePDF Reader 시절부터 GitHub에 올린 모든 포터블 zip을 더한 값입니다. Microsoft Store 설치 수는 들어 있지 않습니다.</span><span class="en">The download count (<span class="dl-date" data-lang="en">as of 2026-12-26</span>) adds up every portable zip on GitHub, including those released as BreezePDF Reader. Microsoft Store installs are not included.</span><span class="ja">ダウンロード数（<span class="dl-date" data-lang="ja">2026-12-26 時点</span>）は、BreezePDF Readerの頃からGitHubで公開したすべてのポータブル版zipの合計です。Microsoft Storeのインストール数は含みません。</span><span class="zh">下载次数（<span class="dl-date" data-lang="zh-CN">截至 2026-12-26</span>）为 GitHub 上所有便携版 zip 的合计，包括以 BreezePDF Reader 之名发布的版本。不含 Microsoft Store 安装数。</span></p>
+              <p><span class="ko">다운로드 수(<span class="dl-date" data-lang="ko">2026-12-26 기준</span>)는 GitHub에 올린 모든 포터블 zip을 더한 값입니다. Microsoft Store 설치 수는 들어 있지 않습니다.</span><span class="en">The download count (<span class="dl-date" data-lang="en">as of 2026-12-26</span>) adds up every portable zip on GitHub. Microsoft Store installs are not included.</span><span class="ja">ダウンロード数（<span class="dl-date" data-lang="ja">2026-12-26 時点</span>）は、GitHubで公開したすべてのポータブル版zipの合計です。Microsoft Storeのインストール数は含みません。</span><span class="zh">下载次数（<span class="dl-date" data-lang="zh-CN">截至 2026-12-26</span>）为 GitHub 上所有便携版 zip 的合计。不含 Microsoft Store 安装数。</span></p>
             </div>
           </details>
           <details>
@@ -687,10 +675,10 @@
       <div>
         <p class="footer-name">Breefolio</p>
         <p>
-          <span class="ko">약 7MB, 광고 없는 로컬 Windows PDF 뷰어. 예전 이름은 BreezePDF Reader입니다.<br>breezepdf.com 및 Google Play의 BreezePDF 앱과 무관합니다.</span>
-          <span class="en">A local, ad-free PDF reader for Windows, about 7 MB. Formerly BreezePDF Reader.<br>Not affiliated with breezepdf.com or the BreezePDF app on Google Play.</span>
-          <span class="ja">約7MB、広告なし、ローカルで動くWindows用PDFビューアー。旧名称はBreezePDF Readerです。<br>breezepdf.comおよびGoogle PlayのBreezePDFアプリとは無関係です。</span>
-          <span class="zh">约 7 MB、无广告、本地运行的 Windows PDF 阅读器，原名 BreezePDF Reader。<br>与 breezepdf.com 及 Google Play 上的 BreezePDF 应用无关。</span>
+          <span class="ko">약 7MB, 광고 없는 로컬 Windows PDF 뷰어.</span>
+          <span class="en">A local, ad-free PDF reader for Windows, about 7 MB.</span>
+          <span class="ja">約7MB、広告なし、ローカルで動くWindows用PDFビューアー。</span>
+          <span class="zh">约 7 MB、无广告、本地运行的 Windows PDF 阅读器。</span>
         </p>
         <a class="btn" href="https://apps.microsoft.com/detail/9P5SMP3GXJ5D" target="_blank" rel="noopener"><span class="ko">Microsoft Store에서 무료 설치</span><span class="en">Install free from Microsoft Store</span><span class="ja">Microsoft Storeから無料でインストール</span><span class="zh">从 Microsoft Store 免费安装</span></a>
       </div>

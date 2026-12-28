@@ -3,7 +3,7 @@
   "breefolio": 39,
   "legacy": 157,
   "updated_at": "2026-12-26T02:49:44Z",
-  "scope": "GitHub Releases asset downloads (sadadboy/Breefolio + sadadboy/BreezePDF-Reader). Microsoft Store installs are not included.",
+  "scope": "GitHub Releases asset downloads (Breefolio and earlier portable releases). Microsoft Store installs are not included.",
   "releases": [
     {
       "repo": "sadadboy/Breefolio",
