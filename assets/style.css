@@ -162,7 +162,10 @@ figcaption { margin-top: 10px; font-size: .875rem; color: var(--muted); }
 .demo-group { margin: 0; padding: 0 0 6px 16px; font-size: .875rem; color: var(--muted); }
 button + .demo-group { padding-top: 20px; }
 .demo-name { display: block; font: 700 1.125rem/1.4 var(--display); letter-spacing: -.01em; }
-.demo-pro { margin-left: 6px; padding: .1em .45em 0; border: 1px solid currentColor; border-radius: 3px; font: 400 .75rem/1.4 var(--display); letter-spacing: 0; white-space: nowrap; }
+.demo-badge { display: inline-block; margin-left: 6px; padding: .1em .45em 0; border: 1px solid currentColor; border-radius: 3px; font: 400 .75rem/1.4 var(--display); letter-spacing: 0; white-space: nowrap; }
+.demo-pro { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+[aria-selected="true"] .demo-pro { background: var(--on-marker); border-color: var(--on-marker); color: var(--marker); }
+.demo-ver { border-style: dashed; }
 .demo-desc { display: block; margin-top: 4px; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
 [aria-selected="true"] .demo-desc { color: inherit; }
 .demo-tabs [aria-selected="false"] .demo-desc { display: none; }
@@ -170,6 +173,7 @@ button + .demo-group { padding-top: 20px; }
 .demo-stage { position: sticky; top: 80px; }
 .demo-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 6px; }
 .demo-foot p { padding-top: 10px; }
+.demo-note { margin: 8px 0 0; }
 .try { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 4vw, 56px); margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); align-items: center; }
 .try h3 + p { margin-top: 8px; color: var(--muted); }
 .try .small { margin-top: 8px; }
