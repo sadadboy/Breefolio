@@ -1,0 +1,42 @@
+name: Update portable download count
+
+on:
+  schedule:
+    - cron: "15 0,12 * * *" # 09:15 and 21:15 KST (UTC+9)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-downloads
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'sadadboy/Breefolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Refresh downloads.json and index.html
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/update_downloads.py
+
+      - name: Commit and push when the count changed
+        run: |
+          if git diff --quiet -- downloads.json index.html; then
+            echo "No change in the portable download count."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          total=$(python3 -c "import json; print(json.load(open('downloads.json', encoding='utf-8'))['total'])")
+          git add downloads.json index.html
+          git commit -m "chore: update portable download count to ${total}"
+          git push origin main
