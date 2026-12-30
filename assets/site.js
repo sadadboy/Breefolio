@@ -41,15 +41,48 @@
     renderDownloads();
   }
 
-  // GitHub portable download count, read live from the GitHub API. downloads.json is a hand-updated copy for when
-  // that fails (60 requests an hour per visitor IP); the HTML keeps a last known number for visitors without JS.
+  // GitHub portable download count, read live from the GitHub API. downloads.json is refreshed twice a day by the
+  // update-downloads workflow for when the API fails (60 requests an hour per visitor IP); the HTML keeps the same
+  // number for visitors without JS. The last answer is also kept in localStorage, so a returning visitor sees it at
+  // once instead of waiting on the API, and never falls back to a number older than the one in the HTML.
   // The portable's version comes from the same answer; without it the links just carry no version.
   var dlTotals = document.querySelectorAll(".dl-total");
   var dlVersions = document.querySelectorAll(".dl-version");
   var dlData = null;
+  var DL_CACHE_KEY = "breefolio-downloads";
+  var dlHtmlTotal = 0;
+  if (dlTotals.length) dlHtmlTotal = parseInt(String(dlTotals[0].textContent).replace(/[^0-9]/g, ""), 10) || 0;
+
+  function readDlCache() {
+    try {
+      var raw = localStorage.getItem(DL_CACHE_KEY);
+      if (!raw) return null;
+      var c = JSON.parse(raw);
+      if (c && typeof c.total === "number" && isFinite(c.total) && c.total >= 0) {
+        return {
+          total: c.total,
+          version: typeof c.version === "string" ? c.version : "",
+          updated_at: typeof c.updated_at === "string" ? c.updated_at : ""
+        };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function writeDlCache() {
+    if (!dlData) return;
+    try {
+      localStorage.setItem(DL_CACHE_KEY, JSON.stringify({ total: dlData.total, version: dlData.version || "", updated_at: dlData.updated_at || "" }));
+    } catch (e) {}
+  }
+  function dlIsNewer(a, b) {
+    var ta = a && a.updated_at ? Date.parse(a.updated_at) : NaN;
+    var tb = b && b.updated_at ? Date.parse(b.updated_at) : NaN;
+    return !isNaN(ta) && (isNaN(tb) || ta > tb);
+  }
   function renderDownloads() {
     if (!dlData) return;
     [].forEach.call(dlTotals, function (el) { el.textContent = dlData.total.toLocaleString("en-US"); });
+    if (dlData.version) [].forEach.call(dlVersions, function (el) { el.textContent = dlData.version; });
     if (dlData.updated_at) {
       var d = new Date(dlData.updated_at), day = "";
       if (!isNaN(d)) {
@@ -66,7 +99,13 @@
       }
     }
   }
-  if (dlVersions.length && window.fetch) {
+  // Show the cached answer straight away, unless the HTML already carries a higher (newer) number.
+  var dlCached = readDlCache();
+  if (dlCached && dlCached.total >= dlHtmlTotal) {
+    dlData = dlCached;
+    renderDownloads();
+  }
+  if ((dlTotals.length || dlVersions.length) && window.fetch) {
     var getJson = function (url) {
       return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     };
@@ -74,16 +113,26 @@
       return getJson("https://api.github.com/repos/sadadboy/" + repo + "/releases?per_page=100");
     }))
       .then(function (repos) {
-        var total = 0;
+        var total = 0, version = "";
         var latest = repos[0].filter(function (r) { return !r.draft && !r.prerelease; })[0]; // newest first, as releases/latest
-        if (latest) [].forEach.call(dlVersions, function (el) { el.textContent = latest.tag_name.replace(/^v/, ""); });
+        if (latest) version = latest.tag_name.replace(/^v/, "");
         repos.forEach(function (releases) {
           releases.forEach(function (r) { r.assets.forEach(function (a) { total += a.download_count; }); });
         });
-        return { total: total, updated_at: new Date().toISOString() };
+        return { total: total, version: version, updated_at: new Date().toISOString() };
       })
       .catch(function () { return getJson("downloads.json"); })
-      .then(function (d) { if (d && typeof d.total === "number") { dlData = d; renderDownloads(); } })
+      .then(function (d) {
+        if (!d || typeof d.total !== "number" || !isFinite(d.total)) return;
+        if (d.version === undefined) {
+          // downloads.json fallback: take it only when it is newer or higher than the count already shown/cached.
+          if (dlData && !(d.total > dlData.total || (d.total === dlData.total && dlIsNewer(d, dlData)))) return;
+          d.version = dlData && d.total === dlData.total ? (dlData.version || "") : "";
+        }
+        dlData = d;
+        writeDlCache();
+        renderDownloads();
+      })
       .catch(function () {});
   }
 
