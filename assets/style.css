@@ -170,6 +170,11 @@ button + .demo-group { padding-top: 20px; }
 [aria-selected="true"] .demo-desc { color: inherit; }
 .demo-tabs [aria-selected="false"] .demo-desc { display: none; }
 .demo video { display: block; width: 100%; height: auto; aspect-ratio: 1088 / 680; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.demo video.wide { aspect-ratio: 16 / 9; }
+.demo-versions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.demo-versions button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--ink); border-radius: 6px; background: none; color: var(--ink); font: 700 1rem/1.4 var(--display); cursor: pointer; }
+.demo-versions button:hover { background: var(--paper); }
+.demo-versions [aria-pressed="true"], .demo-versions [aria-pressed="true"]:hover { background: var(--ink); color: var(--bg); }
 .demo-stage { position: sticky; top: 80px; }
 .demo-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 6px; }
 .demo-foot p { padding-top: 10px; }

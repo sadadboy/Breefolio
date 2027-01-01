@@ -213,14 +213,25 @@
   tabs.forEach(function (tab, i) {
     tab.addEventListener("click", function () { pick(i); });
     tab.addEventListener("keydown", function (e) {
-      var last = tabs.length - 1;
-      var to = { ArrowRight: i === last ? 0 : i + 1, ArrowDown: i === last ? 0 : i + 1, ArrowLeft: i ? i - 1 : last, ArrowUp: i ? i - 1 : last, Home: 0, End: last }[e.key];
+      var set = tab.closest("[data-demo-set]"); // the arrow keys stay inside the version on show
+      var first = tabs.indexOf(set.querySelector('[role="tab"]')), last = first + set.querySelectorAll('[role="tab"]').length - 1;
+      var next = i === last ? first : i + 1, prev = i === first ? last : i - 1;
+      var to = { ArrowRight: next, ArrowDown: next, ArrowLeft: prev, ArrowUp: prev, Home: first, End: last }[e.key];
       if (to === undefined) return;
       e.preventDefault();
       pick(to);
       tabs[to].focus();
     });
     ["play", "pause"].forEach(function (name) { videoOf(tab).addEventListener(name, syncDemoToggle); });
+  });
+  [].forEach.call(document.querySelectorAll("[data-demo-pick]"), function (button, n, buttons) {
+    button.addEventListener("click", function () {
+      var version = button.dataset.demoPick;
+      if (button.getAttribute("aria-pressed") === "true") return;
+      [].forEach.call(buttons, function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+      [].forEach.call(document.querySelectorAll("[data-demo-set]"), function (el) { el.hidden = el.dataset.demoSet !== version; });
+      pick(tabs.indexOf(document.querySelector('[data-demo-set="' + version + '"] [role="tab"]')));
+    });
   });
   demoToggle.addEventListener("click", function () {
     var video = videoOf(tabs[current]);
