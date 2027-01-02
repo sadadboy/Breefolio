@@ -1,15 +1,15 @@
 {
-  "total": 322,
-  "breefolio": 161,
+  "total": 327,
+  "breefolio": 166,
   "legacy": 161,
-  "updated_at": "2027-01-02T05:58:23Z",
+  "updated_at": "2027-01-02T18:17:28Z",
   "scope": "GitHub Releases asset downloads (Breefolio and earlier portable releases). Microsoft Store installs are not included.",
   "releases": [
     {
       "repo": "sadadboy/Breefolio",
       "tag": "v2.3.0",
       "asset": "Breefolio-Free-v2.3.0-win-x64.zip",
-      "download_count": 7
+      "download_count": 8
     },
     {
       "repo": "sadadboy/Breefolio",
@@ -21,7 +21,7 @@
       "repo": "sadadboy/Breefolio",
       "tag": "v2.1.0",
       "asset": "Breefolio-Free-v2.1.0-win-x64.zip",
-      "download_count": 21
+      "download_count": 25
     },
     {
       "repo": "sadadboy/Breefolio",
