@@ -4,8 +4,9 @@
   // Keys match <html data-lang>, the buttons' data-set-lang and the list in index.html's first-paint script.
   var TEXT = {
     en: {
-      title: "Breefolio — a light, ad-free PDF reader for Windows (about 7 MB)",
-      desc: "Breefolio is a local PDF reader for Windows: about 7 MB, first page in under 0.2 seconds, no ads, no login, no uploads. Free from the Microsoft Store.",
+      // Keep in sync with <title> and <meta name="description"> in index.html (the values search engines read before JS runs).
+      title: "Breefolio — Free Lightweight PDF Reader Download for Windows (7 MB, No Ads)",
+      desc: "Free PDF reader download for Windows 10/11: Breefolio is about 7 MB with no ads, no login, offline reading, CBZ comic and webtoon view, and table to Excel.",
       dark: "Switch to dark mode", light: "Switch to light mode", nav: "Sections", lang: "Language"
     },
     ko: {

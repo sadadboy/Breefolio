@@ -1,0 +1,5 @@
+# Breefolio website — https://sadadboy.github.io/Breefolio/
+User-agent: *
+Allow: /
+
+Sitemap: https://sadadboy.github.io/Breefolio/sitemap.xml
